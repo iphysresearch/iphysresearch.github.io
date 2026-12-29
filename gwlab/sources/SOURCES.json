@@ -6,7 +6,7 @@
       "id": "gwlab-v1.7",
       "kind": "local-legacy-bundle",
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "3b6137101eedd1d17d4f3dabf10a4ceeb518eaa1a63563b083e7462cc793c435"
+      "sha256": "b59d2f5ea8310cf1f337820d3e65df8eb30af6ba4b403b2ba51e8c5015f8561d"
     },
     {
       "id": "gwosc-catalog",
@@ -53,6 +53,57 @@
       "id": "GWLab-cover",
       "kind": "Original schematic illustration",
       "path": "components/binary.webp"
+    },
+    {
+      "id": "GW150914-IMRPhenomXPHM",
+      "kind": "public-posterior-derived",
+      "authors": "LIGO Scientific Collaboration and Virgo Collaboration",
+      "url": "https://zenodo.org/records/6513631",
+      "doi": "10.5281/zenodo.6513631",
+      "license": "CC BY 4.0",
+      "analysis": "Pointwise strain and whitened signal quantiles of joint posterior draws, ideal detector projections and matched filter diagnostics. No calibration splines reapplied.",
+      "event": "GW150914",
+      "family": "C01:IMRPhenomXPHM",
+      "release": "GWTC-2.1 v2 nocosmo",
+      "seed": 150914,
+      "count": 2048,
+      "population": 199766,
+      "quantiles": [
+        5,
+        25,
+        50,
+        75,
+        95
+      ],
+      "sampleHz": 4096,
+      "segmentGps": 1126259460,
+      "gps": 1126259462.4,
+      "first": 9012,
+      "n": 1126,
+      "low": 20,
+      "high": 896,
+      "df": 0.25,
+      "bins": 3505,
+      "whitenBandHz": 876.25,
+      "lagQuantiles": [
+        -7.180690765380859,
+        -7.000923156738281,
+        -6.831645965576172
+      ],
+      "posteriorSha256": "78cf0411290fc00b77ca1c91ea204e698c4d8bdc094686ffdfec712baf19e404",
+      "lal": "7.7.0",
+      "lalsimulation": "6.2.0",
+      "numpy": "2.3.2",
+      "scipy": "1.16.3",
+      "maxArrivalDiffUs": 0.44144035937776493,
+      "derived_sha256": "edb9b319ee4a13089edef20ccbb5198d2cf5dd28e5d409d5995e73b517fe746c"
+    },
+    {
+      "id": "GW150914-Welch",
+      "kind": "off-source PSD",
+      "url": "https://gwosc.org/events/GW150914/",
+      "license": "CC BY 4.0",
+      "spectrum": "512 s excluding central 32 s, 254 4s Hann windows, 50% overlap, corrected median. Alternate PSD from C01:IMRPhenomXPHM."
     }
   ]
 }
