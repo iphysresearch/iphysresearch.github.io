@@ -5,7 +5,7 @@
   "entrypoint": "index.html",
   "manifest": {
     "path": "MANIFEST.sha256",
-    "sha256": "8de9b654b6608acf699f620149b82e81024996fae201d7910fe9065965be3f9b"
+    "sha256": "0c0e3cfc812f17aaf1293b5e110751a4bb1015227d1b3f8931f6838b099a4acd"
   },
   "api_modes": [
     "static",
@@ -29,8 +29,8 @@
     },
     {
       "path": "components/science/inference18.js",
-      "sha256": "8ef812fac7188345b7e76ff767998eb249f1e03f332b574844506c3c946ea385",
-      "bytes": 8496
+      "sha256": "80162f97d61f59c09603276aab10755243119889dda87bc3eb9273c0ceb5d5da",
+      "bytes": 8570
     },
     {
       "path": "components/science/inference_panel18.js",
@@ -84,5 +84,5 @@
   "sources": [
     "sources/SOURCES.json"
   ],
-  "total_bytes": 43848190
+  "total_bytes": 43848264
 }
