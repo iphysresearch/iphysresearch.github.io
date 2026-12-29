@@ -1,27 +1,34 @@
 (function (root) {
   'use strict';
-  const cfg = root.GWLabV20Config || {};
-  const byId = id => document.getElementById(id);
-  async function boot() {
-    const status = byId('gw20-status'), frame = byId('gw20-legacy');
-    const set = text => { if (status) status.textContent = text; };
-    try {
-      const manifest = await fetch('./RELEASE.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw Error('RELEASE.json HTTP ' + r.status); return r.json(); });
-      root.GWLabV20Release = manifest;
-      set('v2.0 · manifest ' + manifest.version + ' · ' + manifest.total_bytes + ' bytes');
-    } catch (err) { set('发布清单不可用 · ' + err.message); }
-    // api_switch20 is present in the shell. The scientific v1.8 audit module
-    // is loaded on demand when the controlled path is selected.
-    const inference = root.GWLabInference20 || root.GWLabInference18;
-    if (!inference) throw new Error('inference boundary unavailable');
-    const select = byId('gw20-api-mode'), endpoint = byId('gw20-api-endpoint'), apiText = byId('gw20-api-status');
-    function apply() {
-      const state = inference.setConfig({ mode: select.value, endpoint: endpoint.value.trim() });
-      if (state.mode === 'controlled-api' && root.GWLabLazy20) root.GWLabLazy20.load('inference18').catch(err => { apiText.textContent = 'v1.8 science component load failed · ' + err.message; });
-      apiText.textContent = state.mode === 'controlled-api' ? (state.strictAvailable ? '受控 API 已配置 · 严格 Bayesian 可用' : '受控 API 待配置') : '静态前端 · 仅教学近似和摘要';
-    }
-    select.onchange = apply; endpoint.onchange = apply; apply();
-    if (frame) { frame.src = cfg.legacyPath || './legacy/gwlab-v1.7.html'; frame.loading = 'lazy'; frame.onload = () => { frame.dataset.ready = 'true'; }; }
+  const frame = document.getElementById('gw20-legacy');
+  const loader = document.getElementById('loading');
+  const cfg = root.GWLabV20Config;
+  root.GWLabInference20.setConfig({mode:'static',endpoint:''});
+  const route = () => root.location.hash || '#teach';
+  const target = cfg.legacyPath;
+  const status = loader.querySelector('span');
+  function delayed(){
+    status.textContent='场景仍在载入。请检查网络和浏览器的 WebGL 支持。';
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+  const timer=setTimeout(delayed,30000);
+  frame.addEventListener('load', () => {
+    clearTimeout(timer);
+    try {
+      if (frame.contentWindow.location.href === 'about:blank') return;
+      if (!frame.contentWindow.gwLab) { delayed(); return; }
+      const sync=()=>{
+        if (frame.contentWindow.location.hash!==route()) frame.contentWindow.location.replace(new URL(target+route(),location.href).href);
+      };
+      root.addEventListener('hashchange',sync);
+      sync();
+    } catch (err) {
+      // file:// frames have opaque origins. Initial route is in src.
+      if (location.protocol!=='file:') { delayed(); return; }
+    }
+    frame.dataset.ready='true';
+    loader.hidden=true;
+  });
+  frame.src=target+route();
+  if(location.protocol!=='file:')fetch('./RELEASE.json',{cache:'no-store'})
+    .then(r=>r.ok?r.json():null).then(value=>{root.GWLabV20Release=value}).catch(()=>{});
 })(globalThis);

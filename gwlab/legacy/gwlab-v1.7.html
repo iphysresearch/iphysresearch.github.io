@@ -7,7 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="copyright" content="由【晨昏线漫游】版权所有，未经许可，不得分发、转卖或用于其他商业用途">
-    <title>引力波探测虚拟实验室 · v1.7</title>
+    <title>实验工作区 · GWLab</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2305121f'/%3E%3Cpath d='M2 21h7l3-6 4 12 5-20 4 25 4-16 3 5h6' fill='none' stroke='%2382e7fb' stroke-width='2'/%3E%3C/svg%3E">
     <style>body{margin:0;overflow:hidden;background-color:#020208;color:white;font-family:"Microsoft YaHei",sans-serif}.label{position:absolute;pointer-events:none;white-space:nowrap;font-weight:500;letter-spacing:2.5px;font-size:13px;color:#E9DCAC;text-shadow:0 1px 3px rgba(2,7,12,0.95),0 0 10px rgba(2,7,12,0.65),0 0 2px rgba(0,0,0,0.9);transition:opacity 0.3s}#display-controls{position:absolute;top:20px;left:20px;z-index:1100;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:216px;box-sizing:border-box;background:rgba(12,18,24,0.55);border:1px solid rgba(160,210,225,0.10);border-radius:12px;padding:10px 12px;backdrop-filter:blur(10px);box-shadow:0 8px 32px rgba(0,0,0,0.45);transition:transform 0.25s ease}#display-controls.collapsed{transform:translateX(calc(-100% - 48px));pointer-events:none}#panel-toggle-btn{position:absolute;top:6px;right:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:rgba(120,160,180,0.14);border:1px solid rgba(160,210,225,0.15);border-radius:6px;color:#A9BCC5;cursor:pointer;padding:0;transition:0.18s;z-index:2}#panel-toggle-btn:hover{background:rgba(120,160,180,0.28);color:#EAF2F5}#panel-expand-btn{position:absolute;top:20px;left:8px;width:34px;height:34px;display:none;align-items:center;justify-content:center;background:rgba(12,18,24,0.55);border:1px solid rgba(160,210,225,0.12);border-radius:8px;color:#A9BCC5;cursor:pointer;padding:0;z-index:1101;backdrop-filter:blur(10px);transition:0.18s}#panel-expand-btn:hover{background:rgba(120,160,180,0.28);color:#EAF2F5}body.panel-collapsed #panel-expand-btn{display:flex}#display-controls .ctl-label{color:#8FA7B4;font-size:12px;font-weight:600;letter-spacing:1px;text-align:left;padding-bottom:6px;border-bottom:1px solid rgba(160,210,225,0.12);margin-top:2px}#display-controls .toggle-row{display:flex;gap:6px;flex-wrap:wrap}#display-controls .toggle-row .grid-toggle-btn{flex:1}#display-controls .view-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#display-controls .view-grid .view-comet-row{grid-column:1 / -1;display:flex;gap:6px}#display-controls .view-comet-row .grid-toggle-btn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#display-controls .view-grid .grid-toggle-btn{flex:none;padding:6px 4px;font-size:11.5px}#display-controls .view-grid .eye-btn{flex:none;width:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(12,18,24,0.4);border:1px solid rgba(160,210,225,0.12);color:#5d6f79;border-radius:8px;cursor:pointer;transition:0.18s}#display-controls .view-grid .eye-btn svg{display:block}#display-controls .view-grid .eye-btn:hover{background:rgba(120,160,180,0.16);color:#DCE9EE;border-color:rgba(160,210,225,0.22)}#display-controls .view-grid .eye-btn.active{background:rgba(120,160,180,0.26);color:#9fdcff;border-color:rgba(170,210,225,0.28)}#display-controls .view-status{font-size:11px;color:#7d93a0;letter-spacing:0.4px;padding:1px 2px 4px}#display-controls .view-status b{color:#E9DCAC;font-weight:600}#display-controls .grid-toggle-btn{text-align:center;padding:7px 10px;background:rgba(12,18,24,0.4);border:1px solid rgba(160,210,225,0.12);color:#A9BCC5;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:0.18s}#display-controls .grid-toggle-btn:hover{background:rgba(120,160,180,0.16);color:#DCE9EE;border-color:rgba(160,210,225,0.22)}#display-controls .grid-toggle-btn.active{background:rgba(120,160,180,0.26);color:#EAF2F5;border-color:rgba(170,210,225,0.28)}#display-controls .speed-row{display:flex;align-items:center;gap:8px;padding:2px 2px 0}#display-controls .speed-txt{font-size:12px;color:#8FA7B4;font-weight:600;white-space:nowrap}#display-controls input[type=range]{flex:1;min-width:0;height:18px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}#display-controls input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(160,210,225,0.18)}#display-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#8FC7DE;border:1px solid rgba(220,240,248,0.7);margin-top:-5px;box-shadow:0 0 5px rgba(140,200,225,0.55);transition:0.15s}#display-controls input[type=range]::-webkit-slider-thumb:hover{background:#b4dcee;transform:scale(1.15)}#display-controls input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(160,210,225,0.18)}#display-controls input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#8FC7DE;border:1px solid rgba(220,240,248,0.7);box-shadow:0 0 5px rgba(140,200,225,0.55)}#display-controls .speed-val{min-width:42px;text-align:right;font-size:12px;font-weight:700;color:#EAF2F5;font-variant-numeric:tabular-nums}#display-controls .tips{font-size:11px;color:#7d93a0;line-height:1.6;letter-spacing:0.3px;padding-top:2px;border-top:1px solid rgba(160,210,225,0.08);margin-top:2px}#display-controls .tips b{color:#A9BCC5;font-weight:600}@media (pointer:coarse){#display-controls .grid-toggle-btn{min-height:36px;padding-top:6px;padding-bottom:6px}#display-controls .view-grid .eye-btn{min-height:34px;width:30px}#panel-expand-btn{width:38px;height:38px}}@media (hover:none){#display-controls .grid-toggle-btn:hover,#display-controls .eye-btn:hover,#panel-toggle-btn:hover,#panel-expand-btn:hover{background:rgba(12,18,24,0.4);color:#A9BCC5;border-color:rgba(160,210,225,0.12)}#display-controls .grid-toggle-btn.active:hover,#display-controls .view-grid .eye-btn.active:hover{background:rgba(120,160,180,0.26);color:#EAF2F5;border-color:rgba(170,210,225,0.28)}}@media (max-width:820px){#display-controls{top:10px;left:10px;min-width:0;width:min(calc(100vw - 20px),340px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;padding:9px 10px;gap:6px;border-radius:10px}#display-controls.collapsed{transform:translateX(calc(-100% - 46px))}#panel-expand-btn{top:10px;left:5px}#display-controls .view-status{padding:1px 2px 6px}}@media (max-width:480px){#display-controls{left:8px;width:calc(100vw - 16px);padding:8px 9px}#display-controls .grid-toggle-btn{font-size:11.5px;padding-left:2px;padding-right:2px}#display-controls .view-grid{gap:5px}}</style>
     <script type="importmap">
       {
@@ -659,14 +660,45 @@ function startTaiji(S, DATA) {
 
 </script>
 <div id="gw">
+<header id="gw-header" class="r-header">
+  <a class="gw-brand" href="../" target="_top" aria-label="GWLab 实验室首页" title="返回实验室首页">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="20" cy="20" r="17" stroke-opacity=".4"/><path d="M2 21h7l3-6 4 12 5-20 4 25 4-16 3 5h6"/></svg>GWLab
+  </a>
+  <span id="gw-current" aria-live="polite">三维场景</span>
+  <nav id="gw-nav" aria-label="三维场景">
+    <button data-go="solar">太阳系</button><button data-go="earth">地球台网</button><button data-go="ground">地面台站</button>
+    <button data-go="space">太极编队</button><button data-go="field">时空响应</button><button data-go="source">波源近景</button>
+  </nav>
+  <details class="r-workspace-menu" name="gw-nav-group">
+    <summary>实验工作区</summary>
+    <nav class="r-menu-panel" aria-label="实验工作区">
+      <div class="r-menu-label">观测与分析</div>
+      <button id="gw-observe" data-route="gw150914">GW150914 双站实测</button>
+      <button id="gw-r-lab" data-route="discovery">发现实验</button>
+      <button id="gw-r-infer" data-route="inference">科学推断</button>
+      <button id="gw-r-chain" data-route="chain">测量链</button>
+      <button id="gw-r-joint" data-route="joint">地空联测</button>
+      <button id="gw-r-teach" data-route="teach">课堂实验</button>
+      <div class="r-menu-label">三维漫游</div>
+      <button data-tour="ground" data-route="ground">地面漫游</button>
+      <button data-tour="space" data-route="space">太极漫游</button>
+      <button id="gw-enterRoam">从当前场景进入漫游</button>
+    </nav>
+  </details>
+  <details class="r-tool-menu" name="gw-nav-group">
+    <summary>工具</summary>
+    <div class="r-menu-panel">
+      <button id="gw-r-file">场景文件</button>
+      <button id="gw-r-exit">返回三维场景</button>
+      <button id="gw-info">模型说明</button>
+      <button id="gw-hide">收起面板</button>
+    </div>
+  </details>
+</header>
 <section id="gw-r" hidden aria-label="连续三维漫游">
  <div id="gw-r-hit" aria-label="三维场景，拖动旋转，滚动沿路线移动" tabindex="0"></div>
  <div id="gw-r-labels"></div>
- <div class="r-header">
-   <div class="gw-brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="20" cy="20" r="17" stroke-opacity=".4"/><path d="M2 21h7l3-6 4 12 5-20 4 25 4-16 3 5h6"/></svg>引力波探测虚拟实验室<small>1.1</small></div>
-   <nav class="r-tabs" aria-label="核心工作区"><button id="gw-r-teach">课堂实验</button><button id="gw-r-infer">科学推断</button><button id="gw-r-chain">测量链</button><button id="gw-r-joint">地空联测</button></nav>
-   <nav class="r-direct-nav" aria-label="快捷实验入口"><button id="gw-r-lab">发现实验</button><button data-tour="ground">地面漫游</button><button data-tour="space">太极漫游</button><button id="gw-r-file">保存场景</button><button id="gw-r-exit">快照实验台</button></nav>
- </div>
+
  <div id="gw-j" hidden>
  <div class="j-grid">
   <main class="j-main">
@@ -892,7 +924,7 @@ function startTaiji(S, DATA) {
 <div id="gw-u" hidden>
 <div class="u-wrap">
  <div class="u-row u-nav">
-  <div class="u-row u-tabs" id="gw-u-mainnav17" role="tablist" aria-label="实验主流程"><button class="u-tab u-tab-main" id="gw-u-nav-explore17" data-tab17="explore" data-tab10="world" role="tab" aria-selected="true"><span class="u-step">01</span><span>探索事件</span></button><button class="u-tab u-tab-main" id="gw-u-nav-single17" data-tab17="single" data-tab10="corner" role="tab" aria-selected="false"><span class="u-step">02</span><span>单事件分析</span></button><button class="u-tab u-tab-main" id="gw-u-nav-multi17" data-tab17="multi" data-tab10="catalog" role="tab" aria-selected="false"><span class="u-step">03</span><span>多事件比较</span></button><button class="u-tab u-tab-main" id="gw-u-nav-class17" data-tab17="class" data-tab10="class" role="tab" aria-selected="false"><span class="u-step">04</span><span>完成实验</span></button><details class="u-more u-tools17" id="gw-u-tools17"><summary>工具</summary><div class="u-more-menu"><button class="u-tab" id="gw-u-tool-import17" data-tab17="tools-data" data-tab10="catalog" role="tab">导入与数据</button><button class="u-tab" id="gw-u-tool-diagnostics17" data-tab17="diagnostics" data-tab10="catalog" role="tab">诊断</button></div></details></div>
+  <div class="u-row u-tabs" id="gw-u-mainnav17" role="tablist" aria-label="实验主流程"><button class="u-tab u-tab-main" id="gw-u-nav-explore17" data-tab17="explore" data-tab10="world" role="tab" aria-selected="true"><span class="u-step">01</span><span>探索事件</span></button><button class="u-tab u-tab-main" id="gw-u-nav-single17" data-tab17="single" data-tab10="corner" role="tab" aria-selected="false"><span class="u-step">02</span><span>单事件分析</span></button><button class="u-tab u-tab-main" id="gw-u-nav-multi17" data-tab17="multi" data-tab10="catalog" role="tab" aria-selected="false"><span class="u-step">03</span><span>多事件比较</span></button><button class="u-tab u-tab-main" id="gw-u-nav-class17" data-tab17="class" data-tab10="class" role="tab" aria-selected="false"><span class="u-step">04</span><span>完成实验</span></button><details class="u-more u-tools17" id="gw-u-tools17"><summary>数据</summary><div class="u-more-menu"><button class="u-tab" id="gw-u-tool-import17" data-tab17="tools-data" data-tab10="catalog" role="tab">导入与数据</button><button class="u-tab" id="gw-u-tool-diagnostics17" data-tab17="diagnostics" data-tab10="catalog" role="tab">诊断</button></div></details></div>
   <div class="u-row" id="gw-u-control"><select id="gw-u-event" aria-label="数据事件"></select><button id="gw-u-csv">样本 CSV ↓</button><button id="gw-u-report">实验报告 ↓</button></div>
  </div>
  <div id="gw-u-route17" class="u-route17" role="status" aria-live="polite"><strong id="gw-u-route17-name">探索事件</strong><span id="gw-u-route17-source">选择事件后开始分析</span></div>
@@ -1022,11 +1054,7 @@ function startTaiji(S, DATA) {
  </div>
 </section>
 <div id="gw-hit"></div><div id="gw-labels"></div>
-<header>
-  <div class="gw-brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="20" cy="20" r="17" stroke-opacity=".4"/><path d="M2 21h7l3-6 4 12 5-20 4 25 4-16 3 5h6"/></svg>引力波探测虚拟实验室<small>1.0</small></div>
-  <nav id="gw-nav"><button data-go="solar">太阳系</button><button data-go="earth">地球台网</button><button data-go="ground">地面台站</button><button data-go="space">太极编队</button><button data-go="field">时空响应</button><button data-go="source">波源近景</button><button id="gw-observe"><span>GW150914</span> 实测</button></nav>
-  <div class="gw-tools"><button id="gw-enterRoam">联测漫游</button><button id="gw-info">模型说明</button><button id="gw-hide">收起面板</button></div>
-</header>
+
 <div id="gw-caption"><div id="gw-category"></div><h1 id="gw-title"></h1><div id="gw-note"></div>
  <div class="gw-actions"><button id="gw-opts" hidden>读出</button><button id="gw-inside" hidden>进入臂腔</button></div>
  <div id="gw-chapter" hidden>
@@ -1131,33 +1159,50 @@ function startTaiji(S, DATA) {
  <div class="gw-row"><button id="gw-evCSV">下载 CSV</button><button id="gw-evClose" autofocus>关闭 ×</button></div></div>
  <div class="gw-evstamp">2015-09-14　09:50:45.4 UTC　 ·　GPS 1126259462.4　 ·　4,096 Hz</div>
  <div id="gw-evlayout">
- <div id="gw-evplots">
- <div class="gw-row gw-evlegend"><b>双站应变</b><span class="gw-cyan">H1</span><span id="gw-llabel">L1</span><output id="gw-evscale"></output></div>
- <canvas id="gw-record" aria-label="H1 与 L1 实测应变，点击查看游标数据"></canvas>
- <div class="gw-row gw-evlegend"><b>H1 时频图</b><span>带通后 · 相对峰值</span><div class="gw-key">−40 dB<i></i>0</div></div>
- <canvas id="gw-spectrum" aria-label="H1 短时傅里叶时频图，点击改变游标"></canvas>
- <div id="gw-evtime">相对滤波 H1 包络峰 / ms（GPS 事件时标保留）</div>
- <div class="gw-row gw-evlegend"><b>模拟双黑洞</b><span>h₊ · 包络峰平移到 0 ms</span><output id="gw-simscale"></output></div>
- <canvas id="gw-compare" aria-label="独立模拟曲线，峰值居中"></canvas>
- <div class="gw-row" id="gw-evread"><output id="gw-probe"></output><output id="gw-hprobe"></output><output id="gw-lprobe"></output></div>
- <input type="range" min="-250" max="70" step="0.25" value="-42" aria-label="观测游标，毫秒" id="gw-scan">
+  <div id="gw-evplots">
+   <div class="gw-row gw-evlegend"><b>双站应变</b><span class="gw-cyan">H1</span><span id="gw-llabel">L1</span><output id="gw-evscale"></output></div>
+   <canvas id="gw-record" aria-label="双站应变，点选或拖动同步游标"></canvas>
+   <div class="gw-row gw-evlegend"><b id="gw-spectitle">H1 时频图</b><span>滤波后</span><div class="gw-key">−40 dB<i></i>0</div></div>
+   <canvas id="gw-spectrum" aria-label="滤波应变的短时傅里叶时频图"></canvas>
+   <div class="gw-row gw-evlegend"><b id="gw-fitlabel">H1 滤波应变</b><span class="ev-template">IMRPhenomT 拟合</span><output id="gw-simscale"></output></div>
+   <canvas id="gw-compare" aria-label="所选台站实测与同频带模拟波形叠加"></canvas>
+   <div class="gw-row gw-evlegend"><b id="gw-residlabel">H1 残差</b><span>滤波应变 − 拟合波形</span><output id="gw-residscale"></output></div>
+   <canvas id="gw-residual" aria-label="所选台站实测减去拟合模板，纵轴与叠加图一致"></canvas>
+   <div id="gw-evtime">时间 / ms · 零点为滤波 H1 的 |h| 最大样本</div>
+   <div class="gw-row" id="gw-evread"><output id="gw-probe"></output><output id="gw-hprobe"></output><output id="gw-lprobe"></output></div>
+   <input type="range" min="-250" max="70" step="0.01" value="-42" aria-label="观测游标，毫秒" id="gw-scan">
+  </div>
+  <div id="gw-evctrl">
+   <div class="gw-row"><b>双站时差　L1 − H1</b><output id="gw-lag"></output></div>
+   <input type="range" min="-10" max="10" step="any" id="gw-lags" value="-6.9" aria-label="试探时差 L1 减 H1，毫秒">
+   <div class="gw-row ev-actions"><button id="gw-zero">原始到时</button><button id="gw-shift">文献值</button><button id="gw-best">相关峰</button></div>
+   <p id="gw-propdelay"></p>
+   <div class="gw-row"><label><input id="gw-flip" type="checkbox" checked> 反转 L1 对照</label><span>Pearson r　<strong id="gw-corr"></strong></span></div>
+   <canvas id="gw-coeff" aria-label="滤波后双站 Pearson 相关曲线，点击试探时差"></canvas>
+   <div class="gw-row"><label for="gw-window">分析窗 / ms</label><select id="gw-window"><option value="0">−200 到 +40</option><option value="1">−100 到 +20</option><option value="2">−250 到 +20</option></select></div>
+   <div class="gw-row"><span>首图与读数</span><div class="ev-actions"><button data-series="raw">原始应变</button><button data-series="filtered">滤波后</button></div></div>
+   <div class="gw-row ev-section"><b>时频与模板拟合</b><div class="ev-actions"><button data-fit-site="H1">H1</button><button data-fit-site="L1">L1</button></div></div>
+   <div class="gw-row"><span>模板峰时</span><strong id="gw-modeltime"></strong></div>
+   <table class="ev-metrics">
+    <thead><tr><th>拟合结果</th><th class="gw-cyan">H1</th><th class="ev-warm">L1</th></tr></thead>
+    <tbody>
+     <tr><th>幅度系数 g</th><td id="gw-ampcal"></td><td id="gw-ampcalL"></td></tr>
+     <tr><th>相位 φ</th><td id="gw-phasecal"></td><td id="gw-phasecalL"></td></tr>
+     <tr><th>匹配度 M</th><td id="gw-match"></td><td id="gw-matchL"></td></tr>
+     <tr><th>残差 RMS 比</th><td id="gw-resid"></td><td id="gw-residL"></td></tr>
+    </tbody>
+   </table>
+   <p id="gw-evmethod"></p>
+   <button id="gw-evSource">查看模拟并合 ↗</button>
+  </div>
  </div>
- <div id="gw-evctrl">
- <b>信号处理</b>
- <div class="gw-row"><button data-series="raw">原始应变</button><button data-series="filtered">滤波后</button></div>
+ <details class="gw-evidence"><summary>时间基准、拟合方法与数据来源</summary>
  <p id="gw-process"></p>
- <div class="gw-row"><b>对齐 L1</b><output id="gw-lag"></output></div>
- <input type="range" min="-10" max="10" step=".1" id="gw-lags" value="-6.9" aria-label="试探时差 L1 减 H1，毫秒">
- <div class="gw-row"><label><input id="gw-flip" type="checkbox" checked>反转 L1</label><button id="gw-zero">原始到时</button></div>
- <div class="gw-row"><button id="gw-shift">文献 −6.9 ms</button><button id="gw-best">相关峰</button></div>
- <div class="gw-row"><label for="gw-window">相关窗口</label><select id="gw-window" aria-label="相关窗口，毫秒"><option value="0">−200 到 +40 ms</option><option value="1">−100 到 +20 ms</option><option value="2">−250 到 +20 ms</option></select></div>
- <div class="gw-row"><span>当前相关系数</span><strong id="gw-corr"></strong></div>
- <canvas id="gw-coeff" aria-label="试探时差和皮尔逊相关系数"></canvas>
- <p id="gw-evmethod"></p>
- <button id="gw-evSource">查看模拟并合 ↗</button>
- </div>
- </div>
- <p class="gw-evidence" id="gw-evidence"></p>
+ <p>Δt = t(L1) − t(H1)。以 H1 为参考，在 t + Δt 读取 L1，非整数样本采用四点三次插值。阴影表示左闭右开的分析窗。相关峰在 ±40 个整数采样点内搜索 H1 与 −L1 的最大 Pearson r。反转只影响首图、读数与相关曲线。其余图使用所选站的原极性。</p>
+ <p>数据和模拟均经 35–350 Hz 双向带通与六段带阻。时频图使用 192 点 Hann 窗（46.9 ms），以本图最大幅度为 0 dB。模拟为探测器系 36 + 29 M☉、零自旋、410 Mpc、倾角 45° 的 IMRPhenomT 主模。以 H1 的残差平方和最小为准，在 ±40 ms 内按 ¼ 采样间隔搜索模板包络峰时。两站共用同一峰时和当前时差。虚线标出模型峰。</p>
+ <p>对每站的滤波应变 d，分别最小二乘拟合 m = a·q₀ + b·q₉₀。两个基底取相同 h₊ 振幅下的余弦与正弦分量。g = √(a²+b²)，φ = atan2(−b,a)。M = ⟨d,m⟩/(‖d‖ ‖m‖)，残差 RMS 比 = ‖d−m‖/‖d‖。内积为窗内等权样本点积，未按噪声功率谱加权。拟合包含探测器投影、模型偏差和噪声，不能用于仪器重新标定、显著性检验或源参数估计。</p>
+ <p id="gw-evidence"><a href="https://gwosc.org/events/GW150914/" target="_blank" rel="noopener">GWOSC · LIGO LOSC_4_V2</a>　<a href="https://doi.org/10.7935/K5MW2F23" target="_blank" rel="noopener">数据 DOI</a>　<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>　<a href="https://arxiv.org/pdf/1602.03837#page=2" target="_blank" rel="noopener">发现论文图 1</a>　原始应变已标定，本站裁切并提供滤波对照。</p>
+ </details>
 </dialog>
 <dialog id="gw-files">
  <div class="gw-row"><h2>场景文件</h2><button id="gw-closefiles">关闭 ×</button></div>
@@ -1379,6 +1424,7 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
 #gw .gw-cyan{color:var(--cyan)}
 #gw-event canvas{display:block;width:100%;height:clamp(105px,18vh,182px);touch-action:none;cursor:crosshair;margin:4px 0 9px}
 #gw-event #gw-compare{height:clamp(62px,9vh,96px)}
+#gw-event #gw-residual{height:clamp(70px,11vh,116px)}
 #gw-event #gw-coeff{height:82px;margin:0}
 #gw #gw-evread{color:#d7ecff;gap:4px}
 #gw #gw-evread output{white-space:nowrap;text-align:left}
@@ -1447,7 +1493,7 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
 @media(min-width:901px) and (max-width:1030px){#gw .gw-brand svg{display:none}#gw .gw-brand{font-size:13px}#gw .gw-tools{gap:1px}#gw header{padding-inline:6px}#gw-nav{gap:0}}
 @media(max-width:580px){#gw .gw-tools button{font-size:11px;padding-inline:4px}#gw .gw-brand svg{display:none}#gw .gw-brand{font-size:13px;gap:3px}#gw header{padding-inline:6px}#gw .gw-tools{gap:1px}}
 @media(max-width:358px){#gw .gw-brand{font-size:11px}#gw .gw-tools button{font-size:10px;padding-inline:3px}}
-#gw.roaming>:not(#gw-r):not(dialog){display:none!important}
+#gw.roaming>:not(#gw-r):not(dialog):not(#gw-header){display:none!important}
 #gw.roaming #gw-r{display:block!important;position:absolute;inset:0;overflow:hidden;isolation:isolate;color:#ebf5ff}
 #gw #gw-r button,#gw #gw-r select,#gw-r input,#gw-r-plot{pointer-events:auto}
 #gw-r-hit{position:absolute;inset:0;pointer-events:auto;touch-action:none;outline:none!important;cursor:grab}
@@ -1536,16 +1582,6 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
  #gw-r-labels{background:linear-gradient(90deg,#020b1752,transparent 19%),linear-gradient(0deg,#020b1799,transparent 20%)}
 }
 #gw #gw-r button:focus-visible,#gw-r input:focus-visible,#gw-r select:focus-visible{outline:2px solid #93e9ff;outline-offset:2px}
-/* v1.2 root navigation keeps core workspaces and frequent actions visible. */
-.r-direct-nav{position:absolute;right:26px;top:13px;z-index:20;display:flex;align-items:center;gap:5px;pointer-events:auto}
-#gw .r-direct-nav button{border:1px solid #8ab9d144;border-radius:6px;background:#0c2032b0;color:#c5d8e8;padding:7px 9px;font-size:12px;white-space:nowrap}
-#gw .r-direct-nav button:hover,#gw .r-direct-nav button.on{background:#204359;color:#e8fbff;border-color:#83e5ff88}
-#gw .r-tabs{left:50%;right:auto;transform:translateX(-50%);gap:11px}
-#gw .r-tabs button{padding-inline:14px}
-@media(max-width:1100px){.r-direct-nav{right:13px;gap:3px}.r-header{padding-inline:13px}#gw .r-tabs{gap:3px}#gw .r-tabs button{padding-inline:8px}#gw .r-direct-nav button{padding-inline:7px;font-size:11px}}
-@media(max-width:840px){.r-direct-nav{top:8px;right:13px;gap:3px}.r-header{height:89px;align-items:flex-start}.r-tabs{left:8px;right:8px;top:43px;transform:none;justify-content:center;gap:2px}#gw .r-tabs button{font-size:12px;padding-inline:7px}#gw .r-direct-nav button{font-size:11px;padding:5px 6px}}
-@media(max-width:580px){.r-header{height:112px}.r-direct-nav{top:34px;left:7px;right:7px;justify-content:flex-end;gap:2px}.r-header .gw-brand{max-width:42%;overflow:hidden;text-overflow:ellipsis}.r-tabs{left:5px;right:5px;top:66px;gap:1px}.r-tabs button{font-size:11px!important;padding-inline:4px!important}.r-direct-nav button{font-size:10px!important;padding:4px 4px!important}}
-@media(max-width:580px) and (max-height:580px){.r-header{height:96px}.r-direct-nav{top:31px}.r-tabs{top:55px}}
 
 #gw-r{--jcyan:#83e5ff;--jgold:#ffc575;--jblue:#8da8c0;--jline:#253b51;--jbase:#060f1c}
 #gw-r.joint6>:not(.r-header):not(#gw-j){display:none!important}
@@ -2120,7 +2156,14 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
 #gw-u .u-source-note summary{font-size:12px;color:#8fbacc}
 #gw-u .u-source-note p{max-width:70ch}
 @media(max-width:840px){#gw-u .u-nav{gap:8px;min-height:62px}#gw #gw-u .u-tab{padding-inline:7px;font-size:12px;gap:5px}.u-step{display:none!important}}
-@media(max-width:560px){#gw-u .u-nav{display:block;padding-block:7px}.u-tabs{justify-content:space-between}.u-more{position:absolute;right:9px;top:9px}.u-more>summary{padding:5px 7px;font-size:12px}.u-tab-main{flex:1;justify-content:center}.u-tab-main span:last-child{font-size:11px}}
+@media(max-width:660px){
+ #gw-u .u-nav{display:block;padding-block:7px}
+ #gw-u .u-tabs{justify-content:space-between;gap:1px}
+ #gw-u .u-more>summary{padding:6px;font-size:12px}
+ #gw-u .u-tab-main{flex:1;justify-content:center}
+ #gw-u .u-tab-main span:last-child{font-size:clamp(10px,3vw,12px)}
+ #gw-u-control{margin-top:6px}
+}
 
 /* v1.1 provenance drawer */
 #gw-u .u-localdata{border-top:1px solid var(--line);padding-top:11px;margin-top:16px}
@@ -2140,12 +2183,13 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
 /* v1.7 information architecture */
 #gw-u .u-route17{display:flex;align-items:center;gap:10px;min-height:34px;padding:5px 0;color:#9ab7ce;font-size:12px;border-bottom:1px solid #93c4f018}
 #gw-u .u-route17 strong{color:#9fe6f1;font-size:13px;font-weight:600}
+#gw-u .u-tools17{margin:0 0 0 4px}
 #gw-u .u-tools17>summary{color:#9fe6f1;cursor:pointer;list-style:none}
 #gw-u .u-tools17>summary::-webkit-details-marker{display:none}
 #gw-u .u-tools17[open]>summary{color:#fff}
 #gw-u .u-tools17 .u-more-menu{right:0;left:auto;min-width:150px}
 #gw-u .u-tab.u-tab-main.on{background:#12374c;color:#98ecff}
-@media(max-width:740px){#gw-u .u-route17{align-items:flex-start;flex-direction:column;gap:2px;padding:6px 0}#gw-u .u-tools17 .u-more-menu{right:auto;left:0}}
+@media(max-width:740px){#gw-u .u-route17{align-items:flex-start;flex-direction:column;gap:2px;padding:6px 0}}
 
 /* v1.3 three-dimensional sky posterior */
 #gw-u #gw-u-real3d{display:block;width:100%;height:300px;background:#061421;border:1px solid #93c4f01c;border-radius:6px;margin:8px 0 10px}
@@ -2159,15 +2203,101 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
 #gw-u #gw-u-healpix{display:block;width:100%;height:300px;background:#061421;border:1px solid #93c4f01c;border-radius:6px;margin:8px 0 10px}
 
 
-/* v1.2 final narrow-header fit override */
-@media(max-width:580px){
- #gw .r-header{height:89px;display:flex;align-items:flex-start;justify-content:space-between;padding:9px 7px}
- #gw .r-header .gw-brand{max-width:27%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- #gw .r-direct-nav{top:8px;left:auto;right:7px;gap:2px}
- #gw .r-tabs{top:43px;left:5px;right:5px;inset:auto 5px 0;position:absolute;height:46px;gap:1px;justify-content:space-evenly}
- #gw .r-direct-nav button{font-size:10px!important;padding:4px!important}
- #gw .r-tabs button{font-size:11px!important;padding-inline:4px!important}
+/* One header for the 3D scene and experiment panels. Only the scene uses a local view switcher. */
+#gw{--experiment-head:64px}
+#gw #gw-header{height:60px;z-index:35;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 clamp(12px,2vw,28px);background:#05121f;flex-wrap:nowrap}
+#gw #gw-header .gw-brand{font:650 19px/1.25 -apple-system,"Helvetica Neue",sans-serif;letter-spacing:-.025em;gap:8px;text-decoration:none;color:#edf8ff}
+#gw #gw-header .gw-brand:hover{color:var(--sky)}
+#gw #gw-current{padding-left:15px;margin-left:5px;border-left:1px solid #365161;color:#c5d9e9;font-size:15px;white-space:nowrap}
+#gw #gw-nav{margin-inline:auto;justify-content:center}
+#gw #gw-header details{position:relative}
+#gw #gw-header .r-workspace-menu{margin-left:auto}
+#gw #gw-header summary{display:flex;align-items:center;gap:10px;font-size:14px;color:#d9eaf5;list-style:none;cursor:pointer;padding:9px 12px;white-space:nowrap;border-radius:6px}
+#gw #gw-header summary::-webkit-details-marker{display:none}
+#gw #gw-header summary::after{content:"";width:6px;height:6px;transform:translateY(-2px) rotate(45deg);border:solid #82c8df;border-width:0 1.5px 1.5px 0}
+#gw #gw-header details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#gw #gw-header details[open] summary,#gw #gw-header summary:hover{background:#123044;color:#eafaff}
+#gw #gw-header .r-menu-panel{position:absolute;right:0;top:calc(100% + 5px);display:grid;gap:4px;padding:10px;border:1px solid #28475d;background:#071a29;box-shadow:0 16px 38px #01061199;border-radius:10px;min-width:166px;max-height:calc(100dvh - 75px);overflow:auto;overscroll-behavior:contain}
+#gw #gw-header .r-workspace-menu .r-menu-panel{width:292px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#gw #gw-header .r-menu-label{font-size:12px;color:#8caabe;grid-column:1/-1;margin:2px 10px}
+#gw #gw-header .r-menu-label:not(:first-child){border-top:1px solid #233d51;padding-top:10px}
+#gw #gw-header .r-menu-panel button{font-size:14px;min-height:39px;padding:7px 10px;color:#d9ebf9;text-align:left}
+#gw #gw-header #gw-r-teach{grid-column:1/-1}
+#gw #gw-header .r-menu-panel :is(#gw-observe,#gw-enterRoam){grid-column:1/-1;color:#96e9fc}
+#gw #gw-header .r-menu-panel button:hover,#gw #gw-header .r-menu-panel button[aria-current]{background:#14394d;color:#97efff}
+#gw.roaming #gw-header{height:var(--experiment-head)}
+#gw.roaming #gw-header :is(#gw-nav,#gw-enterRoam,#gw-info,#gw-hide),#gw:not(.roaming) #gw-header #gw-r-exit{display:none}
+#gw #gw-r>:is(#gw-j,#gw-c,#gw-d,#gw-i,#gw-u){top:var(--experiment-head)}
+@media(max-width:1060px){
+ #gw #gw-header{gap:6px;padding-inline:12px}
+ #gw #gw-header summary{padding:9px;font-size:13px}
+ #gw #gw-header .gw-brand{font-size:17px;gap:6px}
+ #gw #gw-header .gw-brand svg{display:block;width:26px;height:26px}
+ #gw #gw-current{padding-left:10px;margin-left:2px;font-size:14px}
 }
+@media(max-width:900px){
+ #gw{--experiment-head:56px}
+ #gw:not(.roaming) #gw-header{height:91px;flex-wrap:wrap;align-content:space-between;padding-top:5px;row-gap:0}
+ #gw #gw-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible}
+ #gw #gw-header .r-menu-panel{position:fixed;right:10px;top:calc(var(--experiment-head) - 6px)}
+ #gw #gw-header .r-workspace-menu .r-menu-panel{width:min(310px,calc(100vw - 20px))}
+ #gw #gw-header .r-menu-panel button{min-height:43px}
+}
+@media(max-width:540px){
+ #gw #gw-header{gap:4px;padding-inline:9px}
+ #gw #gw-header .gw-brand svg{display:none}
+ #gw #gw-header summary{padding:10px 7px;gap:7px}
+ #gw #gw-current{font-size:13px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #gw #gw-nav button{font-size:clamp(10px,3.25vw,13px)}
+}
+@media(max-height:580px){#gw{--experiment-head:52px}}
+/* GW150914 two-station analysis */
+#gw #gw-event{width:min(1210px,96vw);max-height:96dvh;box-sizing:border-box;padding:18px 22px;scrollbar-gutter:stable}
+#gw #gw-evlayout{grid-template-columns:minmax(0,1fr) 316px;gap:22px}
+#gw #gw-evctrl{gap:7px;padding-left:20px}
+#gw #gw-evctrl p{min-height:0;line-height:1.55}
+#gw #gw-evctrl input[type=range]{width:100%;margin:1px 0}
+#gw #gw-evctrl button{padding:6px 10px}
+#gw .ev-actions{display:flex;gap:5px}
+#gw .ev-actions>button{flex:auto}
+#gw .ev-template,#gw #gw-modeltime{color:#d8b4ff}
+#gw .ev-warm{color:#ffca7c}
+#gw .ev-section{border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+#gw .ev-metrics{width:100%;border-collapse:collapse;font-size:13px}
+#gw .ev-metrics th{font-weight:500;color:#b0cbdf}
+#gw .ev-metrics td,#gw .ev-metrics th{padding:4px 2px;text-align:right;border-bottom:1px solid #294155}
+#gw .ev-metrics th:first-child{text-align:left}
+#gw #gw-event .ev-metrics .gw-cyan{color:#7be1ff}
+#gw #gw-event .ev-metrics .ev-warm{color:#ffca7c}
+#gw #gw-event #gw-coeff{height:64px}
+#gw #gw-event #gw-compare,#gw #gw-event #gw-record,#gw #gw-event #gw-spectrum{height:clamp(90px,13.8vh,154px)}
+#gw #gw-event #gw-residual{height:clamp(83px,12vh,140px)}
+#gw #gw-event .gw-evlegend{flex-wrap:wrap;column-gap:11px;row-gap:2px}
+#gw #gw-event .gw-evidence summary{color:#b8daed;cursor:pointer}
+#gw #gw-event .gw-evidence a{color:#88e6ff}
+#gw #gw-event .gw-evidence p{margin:8px 0;max-width:88em}
+#gw #gw-event #gw-scan{margin-left:25px;width:calc(100% - 24px)}
+#gw #gw-evtime{margin:0 0 5px}
+#gw #gw-event :focus-visible{outline:2px solid #8feaff;outline-offset:2px}
+@media(max-width:900px){
+ #gw #gw-event{padding:13px 12px;scrollbar-gutter:auto}
+ #gw #gw-evctrl{padding-left:0}
+ #gw #gw-event .gw-evlegend{column-gap:7px}
+ #gw #gw-event .gw-evlegend b{font-size:12px}
+ #gw #gw-evlayout{gap:10px}
+ #gw #gw-event .gw-evstamp{margin:6px 0 9px;padding-bottom:7px}
+ #gw #gw-event #gw-evread{justify-content:flex-start;gap:4px 12px}
+ #gw #gw-event .gw-evtop{position:sticky;top:-13px;z-index:3;background:#071422;padding:7px 0}
+ #gw #gw-event .gw-evtop .gw-row{gap:5px}
+}
+@media(max-width:460px){
+ #gw #gw-event .gw-evstamp{font-size:11px}
+ #gw #gw-event #gw-simscale,#gw #gw-event #gw-residscale{display:none}
+ #gw #gw-event .gw-evtop h2{font-size:18px}
+ #gw #gw-event #gw-evctrl button{padding:6px}
+ #gw #gw-event .gw-key i{width:37px}
+}
+/* end GW150914 analysis */
 </style>
 <script>var hdf5 = (() => {
   var __defProp = Object.defineProperty;
@@ -41605,48 +41735,112 @@ function buildInjection(model,b,s){
 ;
 // A separate experiment with its own acquisition clock and offline data.
 // Do not route these calibrated records into the synthetic forward sensor.
+// Time is always the H1 clock. For a signal arriving earlier at L1, d < 0,
+// so the L1 observation at H1 index j is read at j+d. No circular shifts.
+function observationModel20(E,table,filter){
+ const fs=E.fs, N=E.filtered.H1.length
+ const refLo=Math.ceil((E.window[0]-E.t0)*fs),refHi=Math.ceil((E.window[1]-E.t0)*fs)
+ let j0=refLo
+ for(let j=refLo+1;j<refHi;j++)if(Math.abs(E.filtered.H1[j])>Math.abs(E.filtered.H1[j0]))j0=j
+ const displayReference=E.t0+j0/fs,tAt=j=>(j-j0)/fs,displayToIndex=t=>j0+t*fs
+ function sample(data,x){
+   if(x<0||x>data.length-1||!Number.isFinite(x))return NaN
+   const k=Math.floor(x),u=x-k
+   if(!u)return data[k]
+   if(k===0||k+2>=data.length)return NaN
+   return data[k]+u*((data[k+1]-data[k-1])/2+u*(data[k+1]-2*data[k]+data[k-1])/2+
+     (u*u-1)*(data[k+2]-3*data[k+1]+3*data[k]-data[k-1])/6)
+ }
+ // q0 and q90 use the SAME h+ scale at 45 deg. A separate h-cross
+ // inclination factor here would bias the phase and gain parameterization.
+ const x=new Float64Array(2*fs+1), y=new Float64Array(x.length)
+ for(let i=0;i<x.length;i++){
+   const t=table.tPeak+(i-fs)/fs,v=table.sample(t)
+   if(!v.inSupport)continue
+   const amp=.75*v.amp*(.5-.5*Math.cos(Math.PI*Math.min(t/.024,1)))
+   x[i]=amp*Math.cos(v.phase);y[i]=amp*Math.sin(v.phase)
+ }
+ const q0=filter(x),q90=filter(y)
+ const basis=(a,j,z)=>sample(a,fs+j-j0-z)
+ const shifts=Array.from({length:81},(_,k)=>(k-40)*1e3/fs)
+ function windowed(range){
+   const start=Math.ceil(displayToIndex(range[0])),end=Math.ceil(displayToIndex(range[1]))
+   if(start<fs*.01+2||end>N-fs*.01-2||end-start<8)throw RangeError('分析窗口超出双站记录')
+   const h=E.filtered.H1,l=E.filtered.L1
+   function pearson(ms){
+     let sx=0,sy=0,xx=0,yy=0,xy=0
+     const d=ms*fs/1e3,n=end-start
+     for(let j=start;j<end;j++){
+       const u=h[j],v=sample(l,j+d)
+       sx+=u;sy+=v;xx+=u*u;yy+=v*v;xy+=u*v
+     }
+     const den=Math.sqrt((xx-sx*sx/n)*(yy-sy*sy/n))
+     return den>0?(xy-sx*sy/n)/den:NaN
+   }
+   const scan=shifts.map(pearson)
+   const bestMs=shifts[scan.indexOf(Math.min(...scan))]
+   // Fit the unmodified filtered strain, with no DC offset. Use one H1
+   // template time for both sites. Changing the sign for display never
+   // changes the inferred parameters, and L1 has no second time freedom.
+   function fit(data,delay,z,full){
+     let xx=0,xy=0,yy=0,xd=0,yd=0,dd=0
+     for(let j=start;j<end;j++){
+       const u=basis(q0,j,z),v=basis(q90,j,z),r=sample(data,j+delay)
+       xx+=u*u;xy+=u*v;yy+=v*v;xd+=u*r;yd+=v*r;dd+=r*r
+     }
+     const det=xx*yy-xy*xy
+     if(!(dd>0&&det>1e-12*xx*yy))throw RangeError('记录没有能量或模板基底退化')
+     const a=(xd*yy-yd*xy)/det,b=(yd*xx-xd*xy)/det
+     const explained=a*xd+b*yd
+     if(!full)return explained
+     const gain=Math.hypot(a,b),phase=gain>0?Math.atan2(-b,a)*180/Math.PI:NaN
+     const model=new Float64Array(N),residual=new Float64Array(N),aligned=new Float64Array(N)
+     let rr=0,mm=0,dm=0
+     for(let j=0;j<N;j++){
+       const d=aligned[j]=sample(data,j+delay)
+       const m=model[j]=a*basis(q0,j,z)+b*basis(q90,j,z)
+       const r=residual[j]=d-m
+       if(j>=start&&j<end){rr+=r*r;mm+=m*m;dm+=d*m}
+     }
+     return {a,b,gain,phase,model,residual,aligned,match:mm>0?dm/Math.sqrt(dd*mm):0,
+       rms:Math.sqrt(rr/(end-start)),ratio:Math.sqrt(rr/dd)}
+   }
+   const limit=Math.floor(.040*fs*4)
+   let best=-Infinity,z=0
+   for(let k=-limit;k<=limit;k++){
+     const v=fit(h,0,k/4,false)
+     if(v>best){best=v;z=k/4}
+   }
+   const H1=fit(h,0,z,true)
+   function evaluate(ms){
+     const L1=fit(l,ms*fs/1000,z,true)
+     return {H1,L1,peakMs:z*1000/fs,edge:Math.abs(z)===limit/4,lag:ms,
+       corr:pearson(ms),deltaPhase:((L1.phase-H1.phase+540)%360)-180,relativeGain:L1.gain/H1.gain}
+   }
+   return {range,start,end,scan,bestMs,evaluate}
+ }
+ return {windowed,shifts,j0,displayReference,tAt,displayToIndex,sample,q0,q90,basis}
+}
+
 function setupObservation(){
  const E=eventData,fs=E.fs,lo=-.250,hi=.070,seconds=hi-lo
+ const dialog=$('event'),test=$('lags'),windows=[E.window,[-.1,.02],[-.25,.02]]
  const demo=imrModel({distFactor:1,inc:45})
- const dialog=$('event'),test=$('lags')
- let probe=-.042,lag=E.publishedLagMs,kind='filtered',flip=true,heat=null
- let window4=E.window
- // Use one explicit display clock for every panel. The catalog GPS remains the
- // physical anchor. The filtered H1 envelope peak supplies a deterministic
- // display zero so the measured time series, spectrogram and independent IMR
- // curve share the same horizontal reference.
- const referenceSeries=E.filtered?.H1||E.raw.H1
- const referenceLo=Math.max(0,Math.ceil((E.window[0]-E.t0)*fs))
- const referenceHi=Math.min(referenceSeries.length,Math.floor((E.window[1]-E.t0)*fs))
- let referenceIndex=referenceLo
- for(let j=referenceLo;j<referenceHi;j++)if(Math.abs(referenceSeries[j])>Math.abs(referenceSeries[referenceIndex]))referenceIndex=j
- const displayReference=E.t0+referenceIndex/fs
- const tPhysicalAt=j=>E.t0+j/fs
- const tAt=j=>tPhysicalAt(j)-displayReference
- const displayToIndex=t=>(t+displayReference-E.t0)*fs
- const shifts=Array.from({length:81},(_,j)=>(j-40)*1000/fs)
- function sample(series,j){
-   const i=Math.floor(j),f=j-i
-   if(i<0||i>=series.length)return NaN
-   return f?series[i]*(1-f)+series[i+1]*f:series[i]
- }
- function pearson(type,ms,rev){
-   const a=E[type],d=ms*fs/1e3,sg=rev?-1:1
-   let x=0,y=0,xx=0,yy=0,xy=0,n=0
-   const physicalLo=window4[0]+displayReference,physicalHi=window4[1]+displayReference
-   for(let j=Math.ceil((physicalLo-E.t0)*fs);tPhysicalAt(j)<physicalHi;j++){
-     const u=a.H1[j],v=sg*sample(a.L1,j+d)
-     x+=u;y+=v;xx+=u*u;yy+=v*v;xy+=u*v;n++
+ let probe=0,lag=E.publishedLagMs,kind='filtered',flip=true,heat=null,site='H1'
+ let M,F,W,displayToIndex,sample,tAt,displayReference,window4=E.window
+ function update(){
+   if(!W||W.range!==window4)W=M.windowed(window4)
+   if(!F||F.lag!==lag||F.window!==W){
+     const needsHeat=!F||site==='L1'&&F.lag!==lag
+     F={...W.evaluate(lag),window:W}
+     if(needsHeat)heat=null
    }
-   return (xy-x*y/n)/Math.sqrt((xx-x*x/n)*(yy-y*y/n))
+   paint()
  }
- const series={}
- function updateSeries(){for(const type of ['raw','filtered'])series[type]=shifts.map(z=>pearson(type,z,false))}
- updateSeries()
  function spectrum(){
    // 192-sample Hann window. Evaluate the DFT at 8-Hz intervals, with a
-   // common peak for this entire H1 diagram. These are correlated bins.
-   const N=192,nx=164,ny=45,a=E.filtered.H1,db=[]
+   // common peak for this selected diagram. These are correlated bins.
+   const N=192,nx=164,ny=45,a=F[site].aligned,db=[]
    const c=document.createElement('canvas');c.width=nx;c.height=ny
    const g=c.getContext('2d'),im=g.createImageData(nx,ny)
    let peak=0
@@ -41657,7 +41851,7 @@ function setupObservation(){
        cr.push(win*Math.cos(ph));ci.push(win*Math.sin(ph))
      }
      for(let i=0;i<nx;i++){
-       const displayCenter=lo+seconds*i/(nx-1)
+       const displayCenter=lo+seconds*(i+.5)/nx
        const ix=Math.round(displayToIndex(displayCenter)-(N-1)/2)
        let x=0,y=0
        for(let j=0;j<N;j++){x+=cr[j]*a[ix+j];y+=ci[j]*a[ix+j]}
@@ -41666,7 +41860,7 @@ function setupObservation(){
    }
    const palette=[[8,17,38],[21,54,90],[24,138,171],[101,224,216],[255,240,160]]
    db.forEach((v,i)=>{
-     const x=clamp(4+2*Math.log10(v/peak),0,4),j=Math.min(3,Math.floor(x))
+     const x=clamp(4+2*Math.log10(peak>0?v/peak:0),0,4),j=Math.min(3,Math.floor(x))
      for(let k=0;k<3;k++)im.data[4*i+k]=palette[j][k]+(x-j)*(palette[j+1][k]-palette[j][k])
      im.data[4*i+3]=255
    })
@@ -41676,78 +41870,107 @@ function setupObservation(){
    const el=$(id),r=Math.min(devicePixelRatio||1,2),W=el.clientWidth,H=el.clientHeight
    el.width=W*r;el.height=H*r
    const c=el.getContext('2d');c.scale(r,r);c.font='10px system-ui';c.textBaseline='middle'
-   const L=id==='coeff'?6:33,R=W-7,B=H-(id==='spectrum'||id==='coeff'?19:5),A=5
+   const L=id==='coeff'?6:33,R=W-7,B=H-(id==='residual'||id==='coeff'?19:5),A=5
    const X=t=>L+(R-L)*(t-lo)/seconds
    function stroke(x,y,p,q,color='#284459',width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(p,q);c.stroke()}
    const draw=(text,x,y,align='right')=>{c.fillStyle='#a5bcd0';c.textAlign=align;c.fillText(text,x,y)}
-   const pointer=()=>{stroke(X(0),A,X(0),B,'#b2bfcd91');stroke(X(probe),A,X(probe),B,'#fff7dc',1.15)}
-   if(id==='record'){
+   const pointer=()=>{
+     const px=X(F.peakMs/1000)
+     c.setLineDash([3,3]);stroke(px,A,px,B,'#ecbfffce');c.setLineDash([])
+     stroke(X(0),A,X(0),B,'#b2bfcd91');const cursor=(Math.floor(X(probe)*r)+.5)/r
+     stroke(cursor,A,cursor,B,'#fff7dc',1.35)}
+   if(id!=='spectrum'&&id!=='coeff'){
      c.fillStyle='#1e425642';c.fillRect(X(Math.max(lo,window4[0])),A,X(window4[1])-X(Math.max(lo,window4[0])),B-A)
    }
    if(id==='spectrum'){
      heat??=spectrum();c.imageSmoothingEnabled=true;c.drawImage(heat,L,A,R-L,B-A)
-     for(const f of [350,200,50])draw(f,L-5,A+(384-f)/352*(B-A))
+     for(const f of [350,200,50])draw(f,L-5,A+(388-f)/360*(B-A))
      draw('Hz',L-4,A+(B-A)*.3)
    }
    if(id!=='coeff')for(let ms=-200;ms<=50;ms+=50){
      if(W<460&&ms%100)continue
      const x=X(ms/1000);stroke(x,A,x,B,'#50728849')
-     if(id==='spectrum')draw(ms,x,B+10,'center')
+     if(id==='residual')draw(ms,x,B+10,'center')
    }
    return {c,X,stroke,pointer,draw,A,B,L,R}
  }
- function traces(id){
-   const {c,X,stroke,pointer,draw,A,B,L,R}=sheet(id)
-   const simulated=id==='compare',curves=simulated?[[]]:[[],[]],col=simulated?['#c4a6ff']:color
-   const data=E[kind]
-   const m0=(A+B)/2
-   for(let i=Math.ceil(displayToIndex(lo));tAt(i)<=hi;i++){
-     if(simulated)curves[0].push([X(tAt(i)),demo.at(demo.tPeak+tAt(i)).plus])
-     else{
-       curves[0].push([X(tAt(i)),data.H1[i]])
-       curves[1].push([X(tAt(i)),(flip?-1:1)*sample(data.L1,i+lag*fs/1000)])
-     }
-   }
-   const peak=Math.max(...curves.flat().map(p=>Math.abs(p[1]))),sc=10**Math.floor(Math.log10(peak))
-   const ymax=Math.ceil(peak/sc*2)*sc*.5
-   write(simulated?'simscale':'evscale','± '+sci(ymax))
-   for(const y of [A,m0,B])stroke(L,y,R,y,'#32536a80')
-   draw('0',L-5,m0);draw('h',L-5,A+5)
-   curves.forEach((row,k)=>{
-     c.beginPath();c.strokeStyle=col[k];c.lineWidth=1.4
-     row.forEach(([x,y],j)=>c[j?'lineTo':'moveTo'](x,m0-(B-A)*.48*y/ymax));c.stroke()
-   });pointer()
+ const scale=peak=>{
+   const unit=10**Math.floor(Math.log10(Math.max(peak,1e-30)))
+   return Math.max(1,Math.ceil(peak/unit*2))*unit/2
  }
+ function traces(id,curves,ymax){
+   const {c,X,stroke,pointer,draw,A,B,L,R}=sheet(id),mid=(A+B)/2
+   for(const y of [A,mid,B])stroke(L,y,R,y,'#32536a80')
+   draw('0',L-5,mid);draw(id==='residual'?'Δh':'h',L-5,A+5)
+   for(const [values,ink,width] of curves){
+     c.beginPath();c.strokeStyle=ink;c.lineWidth=width||1.35
+     for(let k=0;k<values.length;k++){
+       const x=X(tAt(first+k))
+       c[k?'lineTo':'moveTo'](x,mid-(B-A)*.47*values[k]/ymax)
+     }
+     c.stroke()
+   }
+   pointer()
+ }
+ let first,last
  function curve(){
    const {c,stroke,draw,A,B,L,R}=sheet('coeff')
-   const X=z=>L+(z+10)*(R-L)/20,Y=v=>A+(1-v)*(B-A)/2
+   const X=z=>L+(z+10)*(R-L)/20,Y=v=>A+(1-v)*(B-A)/2,sg=flip?-1:1
    stroke(L,Y(0),R,Y(0));stroke(X(0),A,X(0),B);stroke(X(lag),A,X(lag),B,'#ffca7c')
    draw('−10',L,B+10,'left');draw('0',X(0),B+10,'center');draw('10 ms',R,B+10)
    c.beginPath();c.strokeStyle=color[0];c.lineWidth=1.5
-   series[kind].forEach((v,j)=>c[j?'lineTo':'moveTo'](X(shifts[j]),Y(flip?-v:v)));c.stroke()
-   const r=pearson(kind,lag,flip)
-   c.beginPath();c.fillStyle='#ffca7c';c.arc(X(lag),Y(r),3,0,T);c.fill()
-   write('corr',signed(r,3))
+   W.scan.forEach((v,j)=>c[j?'lineTo':'moveTo'](X(M.shifts[j]),Y(sg*v)));c.stroke()
+   c.beginPath();c.fillStyle='#ffca7c';c.arc(X(lag),Y(sg*F.corr),3,0,T);c.fill()
+   write('corr',signed(sg*F.corr,3))
  }
  function paint(){
-   if(!dialog.open)return
+   if(!dialog.open||!F)return
+   const sg=flip?-1:1,delay=lag*fs/1000,pol=flip?'−':'',i=displayToIndex(probe)
+   const raw=kind==='raw',which=site==='H1'?0:1,fit=F[site]
    test.value=lag;$('scan').value=probe*1e3;$('flip').checked=flip
-   all('[data-series]').forEach(b=>b.classList.toggle('on',b.dataset.series===kind))
+   for(const b of dialog.querySelectorAll('[data-series],[data-fit-site]')){
+     const on=b.dataset.series===kind||b.dataset.fitSite===site
+     b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))
+   }
    write('lag',signed(lag,3)+' ms')
-   write('llabel',(flip?'−':'')+'L1'+(lag?' · 已移时':''))
-   write('process',kind==='raw'?'已标定应变，保留仪器谱线和低频变化。下方时频图始终显示滤波后的 H1。':'35–350 Hz 双向带通，另去除六段窄带谱线。时频图使用 46.9 ms Hann 窗。')
-   const i=displayToIndex(probe)
+   const earlier=lag===0?'不移时':(lag<0?'L1':'H1')+' 先到 '+Math.abs(lag).toFixed(3)+' ms'
+   write('propdelay',earlier+'。文献 −6.9 ms，滤波反相相关峰 '+signed(W.bestMs,3)+' ms。')
+   write('llabel',pol+'L1'+(lag?' · 已移时':''))
    write('probe',signed(probe*1000,2)+' ms')
-   write('hprobe','H1  '+sci(sample(E[kind].H1,i)))
-   write('lprobe',(flip?'−':'')+'L1  '+sci((flip?-1:1)*sample(E[kind].L1,i+lag*fs/1000)))
-   write('evmethod','显示零点取滤波 H1 包络峰，GPS '+signed(displayReference,6)+' s 相对事件时标。Δt = tL1 − tH1。比较 H1(t) 和所选符号的 L1(t + Δt)。浅色区域为当前窗口。点「相关峰」会切到滤波、反相并重新估算。')
-   traces('record');sheet('spectrum').pointer();traces('compare');curve()
+   write('hprobe','H1　'+sci(sample(E[kind].H1,i)))
+   write('lprobe',pol+'L1　'+sci(sg*sample(E[kind].L1,i+delay)))
+   write('spectitle',site+' 时频图');write('fitlabel',site+' 滤波应变');write('residlabel',site+' 残差')
+   $('fitlabel').style.color=color[which];$('residlabel').style.color=color[which]
+   write('modeltime',signed(F.peakMs,3)+' ms'+(F.edge?' · 搜索边界':F.peakMs>=1000*window4[1]?' · 窗外':''))
+   for(const [k,suffix] of [['H1',''],['L1','L']]){
+     const v=F[k]
+     write('ampcal'+suffix,v.gain.toFixed(4))
+     write('phasecal'+suffix,signed(v.phase,1)+'°')
+     write('match'+suffix,v.match.toFixed(4))
+     write('resid'+suffix,(v.ratio*100).toFixed(2)+'%')
+   }
+   write('evmethod','L1 / H1 幅度比 '+F.relativeGain.toFixed(3)+'，相位差 '+signed(F.deltaPhase,1)+'°。原极性等权拟合，首图反相不影响结果。仅校准模板，不改动仪器标定。')
+   write('process','显示零点为滤波 H1 的最大 |h| 样本，距 GPS '+E.gps+' 为 '+signed(displayReference,7)+' s。模板峰时相对于此零点。分析窗有 '+(W.end-W.start)+' 个采样点。')
+   const h=E[kind].H1.slice(first,last),l=h.map((_,k)=>sg*sample(E[kind].L1,k+first+delay))
+   const y=scale(Math.max(...h.map(Math.abs),...l.map(Math.abs)))
+   const data=fit.aligned.subarray(first,last),model=fit.model.subarray(first,last),res=fit.residual.subarray(first,last)
+   const ym=scale(Math.max(...data.map(Math.abs),...model.map(Math.abs),...res.map(Math.abs)))
+   write('evscale','± '+sci(y));write('simscale','± '+sci(ym));write('residscale','± '+sci(ym))
+   traces('record',[[h,color[0]],[l,color[1]]],y)
+   sheet('spectrum').pointer()
+   traces('compare',[[data,color[which]],[model,'#dfb2ff',1.9]],ym)
+   traces('residual',[[res,color[which]]],ym)
+   curve()
  }
  function open(){
    if(dialog.open)return
    stopSweep();cancelShot();s.playing=false;dirty=true
-   write('evidence','GWOSC / LIGO · LOSC_4_V2 · CC BY 4.0 · doi:10.7935/K5MW2F23。实测曲线经过裁切和可选滤波。横轴统一使用滤波 H1 包络峰作为显示零点，GPS 事件时标保留在说明和 CSV 中。模拟使用 36 + 29 M☉、410 Mpc、倾角 45°，独立标尺，仅比较形态。相关峰受窗口和滤波影响，不能代替正式的事件参数估计。')
-   dialog.showModal();dialog.scrollTop=0;paint()
+   if(!M){
+     M=observationModel20(E,imrTable,bandEvent)
+     ;({displayToIndex,sample,tAt,displayReference}=M)
+     first=Math.ceil(displayToIndex(lo));last=Math.floor(displayToIndex(hi))+1
+   }
+   dialog.showModal();dialog.scrollTop=0;update()
  }
  $('observe').onclick=$('real').onclick=open
  $('evClose').onclick=()=>dialog.close()
@@ -41755,36 +41978,38 @@ function setupObservation(){
    dialog.close();root.classList.remove('clean');Object.assign(s,{kind:'imr',inc:45,distFactor:1,sec:0,field:true,playing:false,focused:false})
    go('source');segment4(-.084,true)
  }
- test.oninput=()=>{lag=Number(test.value);paint()}
+ test.oninput=()=>{lag=Number(test.value);update()}
+ test.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowDown','ArrowUp','ArrowRight'].includes(e.key))return
+   e.preventDefault();lag=clamp(Math.round(lag*10+(e.key==='ArrowRight'||e.key==='ArrowUp'?1:-1))/10,-10,10);update()
+ }
  $('flip').onchange=e=>{flip=e.target.checked;paint()}
- $('zero').onclick=()=>{flip=false;lag=0;paint()}
- $('shift').onclick=()=>{flip=true;lag=E.publishedLagMs;paint()}
- $('best').onclick=()=>{
-   flip=true;kind='filtered';const r=series.filtered
-   lag=shifts[r.indexOf(Math.min(...r))];paint()
- }
- $('window').onchange=e=>{
-   window4=[E.window,[-.1,.02],[-.25,.02]][Number(e.target.value)]
-   updateSeries();$('best').click()
- }
- all('[data-series]').forEach(b=>b.onclick=()=>{kind=b.dataset.series;paint()})
+ $('zero').onclick=()=>{flip=false;lag=0;update()}
+ $('shift').onclick=()=>{flip=true;lag=E.publishedLagMs;update()}
+ $('best').onclick=()=>{flip=true;kind='filtered';lag=W.bestMs;update()}
+ $('window').onchange=e=>{window4=windows[Number(e.target.value)];update()}
+ for(const b of dialog.querySelectorAll('[data-series]'))b.onclick=()=>{kind=b.dataset.series;paint()}
+ for(const b of dialog.querySelectorAll('[data-fit-site]'))b.onclick=()=>{site=b.dataset.fitSite;heat=null;paint()}
  $('scan').oninput=e=>{probe=Number(e.target.value)/1e3;paint()}
- for(const id of ['record','spectrum','compare','coeff']){
+ for(const id of ['record','spectrum','compare','residual','coeff']){
    const el=$(id),drag=e=>{
      const b=el.getBoundingClientRect(),offset=id==='coeff'?6:33
      const x=clamp((e.clientX-b.left-offset)/(b.width-7-offset),0,1)
-     if(id==='coeff')lag=Math.round(200*x-100)/10
-     else probe=lo+x*seconds
-     paint()
+     if(id==='coeff'){lag=Math.round(200*x-100)/10;update()}
+     else{probe=Math.round((lo+x*seconds)*1e5)/1e5;paint()}
    }
    el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag(e)}
    el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))drag(e)}
  }
  $('evCSV').onclick=()=>{
-   const rows=['gps_reference,offset_s,display_offset_s,display_reference_offset_s,H1_raw,L1_raw,H1_filtered,L1_filtered,selected_filter,L1_minus_H1_ms,sign_L1,H1_display,L1_display,independent_imr_h_plus,correlation_start_s,correlation_end_exclusive_s']
+   const rows=['gps_reference,offset_s,display_offset_s,display_reference_offset_s,H1_raw,L1_raw,H1_filtered,L1_filtered,selected_filter,L1_minus_H1_ms,sign_L1,H1_display,L1_display,independent_imr_h_plus,correlation_start_s,correlation_end_exclusive_s,L1_sample_offset_s,L1_aligned_filtered,H1_model,L1_model_aligned,H1_residual,L1_residual_aligned,fit_window,model_peak_display_ms,H1_gain,L1_gain,H1_phase_deg,L1_phase_deg,H1_match,L1_match,H1_residual_rms_ratio,L1_residual_rms_ratio,pearson_display_polarity,imr_q0_shifted,imr_q90_shifted']
+   const {H1:h,L1:l}=F,sg=flip?-1:1
    for(let i=0;i<E.raw.H1.length;i++){
-     const physical=tPhysicalAt(i),display=tAt(i),v=sample(E[kind].L1,i+lag*fs/1000),u=demo.at(demo.tPeak+display)
-     rows.push([E.gps,physical,display,displayReference,E.raw.H1[i],E.raw.L1[i],E.filtered.H1[i],E.filtered.L1[i],kind,lag,flip?-1:1,E[kind].H1[i],Number.isFinite(v)?(flip?-v:v):'',u.inSupport?u.plus:'',...window4].join(','))
+     const physical=E.t0+i/fs,display=tAt(i),lv=sample(E[kind].L1,i+lag*fs/1000),u=demo.at(demo.tPeak+display)
+     const z=F.peakMs*fs/1000,valid=Number.isFinite(lv)
+     const row=[E.gps,physical,display,displayReference,E.raw.H1[i],E.raw.L1[i],E.filtered.H1[i],E.filtered.L1[i],kind,lag,sg,E[kind].H1[i],sg*lv,u.inSupport?u.plus:'',...window4,
+       valid?physical+lag/1e3:'',l.aligned[i],h.model[i],valid?l.model[i]:'',h.residual[i],l.residual[i],+(i>=W.start&&i<W.end),F.peakMs,h.gain,l.gain,h.phase,l.phase,h.match,l.match,h.ratio,l.ratio,sg*F.corr,M.basis(M.q0,i,z),M.basis(M.q90,i,z)]
+     rows.push(row.map(x=>typeof x==='number'&&!Number.isFinite(x)?'':x).join(','))
    }
    saveContent(rows.join('\r\n')+'\r\n','csv','text/csv;charset=utf-8','GW150914-LOSC-V2')
  }
@@ -45610,7 +45835,7 @@ function lab8(event,change,stop){
  function show(yes,restored=false){
    halt();o.active=yes;host.hidden=!yes;el.classList.toggle('on',yes);$('r').classList.toggle('discover8',yes)
    if(!yes)return
-   stop();document.querySelectorAll('#gw-r [data-tour]').forEach(e=>e.classList.remove('on'))
+   stop();document.querySelectorAll('#gw-header [data-tour]').forEach(e=>e.classList.remove('on'))
    s.frame='sky';sync6.advanced=true
    if(!restored&&!real()&&['mbhb','dwd'].includes(s.kind)){o.mode='tdi';o.step='search'}
    else if(!restored&&space()){o.mode='sim';o.time=2}
@@ -46605,7 +46830,7 @@ function infer9(lab,stop){
    const incoming=lab.active&&yes&&!restored?lab.state():null
    o.active=yes;host.hidden=!yes;$('r-infer').classList.toggle('on',yes);$('r').classList.toggle('infer9',yes)
    if(!yes){reset();return}
-   stop();document.querySelectorAll('#gw-r [data-tour]').forEach(e=>e.classList.remove('on'))
+   stop();document.querySelectorAll('#gw-header [data-tour]').forEach(e=>e.classList.remove('on'))
    if(incoming){
      if(incoming.mode==='tdi')o.page='space'
      else{
@@ -48249,8 +48474,8 @@ const api={version:'1.6.0',parseFile,workerSourceAvailable:()=>!!source()};root.
     single: { page: 'corner', title: '单事件分析', hint: '查看单个事件的后验与双星模型' },
     multi: { page: 'catalog', title: '多事件比较', hint: '浏览目录、比较后验并检查数据' },
     class: { page: 'class', title: '完成实验', hint: '记录证据并导出结果' },
-    'tools-data': { page: 'catalog', title: '工具 · 导入与数据', hint: '导入后验、应变与事件数据' },
-    diagnostics: { page: 'catalog', title: '工具 · 诊断', hint: '检查解析器、数据来源与性能状态' },
+    'tools-data': { page: 'catalog', title: '导入与数据', hint: '导入后验、应变与事件数据' },
+    diagnostics: { page: 'catalog', title: '数据诊断', hint: '检查解析器、数据来源与性能状态' },
   });
 
   const NAV_IDS = Object.freeze({
@@ -48276,7 +48501,7 @@ const api={version:'1.6.0',parseFile,workerSourceAvailable:()=>!!source()};root.
     if (tools) {
       tools.dataset.iaVersion = '1.7';
       const summary = tools.querySelector('summary');
-      if (summary) summary.textContent = '工具';
+      if (summary) summary.textContent = '数据';
     }
 
     let current = 'explore';
@@ -48590,7 +48815,7 @@ function teaching10(infer,lab,stop){
    }
    o.active=yes;host.hidden=!yes;$('r-teach').classList.toggle('on',yes);$('r').classList.toggle('teach10',yes)
    if(!yes)return
-   stop();document.querySelectorAll('#gw-r [data-tour]').forEach(e=>e.classList.remove('on'))
+   stop();document.querySelectorAll('#gw-header [data-tour]').forEach(e=>e.classList.remove('on'))
    host.scrollTop=0
    if(incoming)o={...defaults10,active:true,id:incoming.data==='real'?'GW150914':'sim',source:check9(incoming),prior:incoming.prior}
    else if(!restored&&(result||job)){render();return}
@@ -48799,6 +49024,7 @@ function setupRoaming5(){
  ui('tick').onclick=()=>{if(s.sec>=m.duration)s.sec=0;wave=!wave;needs=true}
  $('enterRoam').onclick=()=>{open();if(s.frame==='sky'&&sync6.advanced&&s.mode==='source')joint.show(true)}
  ui('file').onclick=()=>{
+    if(!active)return $('scene').click()
     halt();wave=false;joint.halt()
     chain.halt();lab.halt()
     $('save').disabled=teach.active&&!teach.portable();$('csv').disabled=teach.active&&!teach.hasCSV()
@@ -48839,7 +49065,7 @@ function setupRoaming5(){
    else seek(R.p+clamp(-e.deltaY*(e.deltaMode===1?.038:.0012),-.20,.20))
  },{passive:false})
  window.addEventListener('keydown',e=>{
-   if(!active||teach.active||infer.active||lab.active||chain.active||sync6.joint||$('files').open||$('modal').open||e.target.matches('input,select'))return
+   if(!active||teach.active||infer.active||lab.active||chain.active||sync6.joint||$('files').open||$('modal').open||$('event').open||e.target.closest('#gw-header')||e.target.matches('input,select'))return
    if(e.key==='Escape'){if(panel.classList.contains('scopeOpen'))panel.classList.remove('scopeOpen');else if(moving())play();else exit();return}
    if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play()}
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ui(e.key==='ArrowRight'?'next':'back').click()}
@@ -49325,7 +49551,7 @@ function jump(e){
 plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);jump(e)}
 plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))jump(e)}
 window.addEventListener('keydown',e=>{
- if(roam5?.active||$('event').open||$('modal').open||$('files').open||e.target.matches('input,select,button')||s.mode==='solar')return
+ if(roam5?.active||$('event').open||$('modal').open||$('files').open||e.target.closest('#gw-header')||e.target.matches('input,select,button')||s.mode==='solar')return
  if(e.code==='Space'){e.preventDefault();$('play').click()}
  if(e.code==='Escape'){if(s.zoom)home();else if(s.inside)go(s.mode);else root.classList.remove('phoneopen');hideLabel()}
 })
@@ -49496,19 +49722,92 @@ roam5=setupRoaming5()
 window.gwLab={s,roam:roam5,get sensing(){return sensing},get geometry(){return g},get sky(){return sky},get wave(){return m},get projection(){return w},get links(){return links},go,refresh}
 requestAnimationFrame(frame)
 
-if(location.hash!=='#lab'){
- roam5.open(true)
- if(default6)roam5.joint(true)
- else if(location.hash==='#chain')roam5.chain.show(true)
- else if(location.hash==='#discovery')roam5.lab.show(true)
- else if(location.hash==='#inference')roam5.infer.show(true)
- else if(location.hash==='#ground'||location.hash==='#space'){
-   roam5.teach.show(true)
-   const tour=location.hash.slice(1)
-   setTimeout(()=>document.querySelector(`button[data-tour="${tour}"]`)?.click(),0)
+// The same controls serve the 3D scene and the analysis panels. Route changes
+// invoke their existing handlers, including the experiment/session handoff.
+function setupWorkspaceNav(){
+ const header=$('header'),menus=all('#gw-header details,#gw-u-tools17'),buttons=all('#gw-header [data-route]')
+ const home=header.querySelector('.gw-brand')
+ if(location.protocol==='file:'){
+   home.href='#teach';home.target='_self'
+   home.title='返回实验工作区';home.setAttribute('aria-label','GWLab 实验工作区')
  }
- else if(!['#roam','#classic'].includes(location.hash))roam5.teach.show(true)
+ function closeMenus(except){
+   for(const menu of menus)if(menu!==except&&menu.open)menu.open=false
+ }
+ function dismissOutside(e){closeMenus(e.target.closest('#gw-header details,#gw-u-tools17'))}
+ $('u-tools17').addEventListener('click',e=>{
+   if(e.target.closest('button')){
+     closeMenus()
+     $('u-tools17').querySelector('summary').focus({preventScroll:true})
+   }
+ })
+ document.addEventListener('pointerdown',dismissOutside,true)
+ document.addEventListener('focusin',dismissOutside,true)
+ document.addEventListener('keydown',e=>{
+   const menu=menus.find(el=>el.open)
+   if(menu&&e.key==='Escape'){
+     e.preventDefault();e.stopPropagation();closeMenus();menu.querySelector('summary').focus()
+   }
+ },true)
+ header.addEventListener('click',e=>{
+   const menu=e.target.closest('details'),button=e.target.closest('button')
+   if(!button){closeMenus(menu);return}
+   if(menu?.open){
+     menu.open=false
+     menu.querySelector('summary').focus({preventScroll:true})
+   }
+   if(button===$('observe'))roam5.exit()
+   else if(button.dataset.route)roam5.open(true)
+ },true)
+
+ // Keep a copied workspace URL meaningful, including toolbar exits, restored
+ // scenes and dialog closes. Only touch the embedding page when it is our shell.
+ function reflect(){
+   const active=roam5.active
+   const selected=$('event').open?$('observe'):active?buttons.find(b=>b.classList.contains('on')):null
+   if(active&&!selected)return // wait for the next frame's tour HUD
+   write('current',selected===$('observe')?'GW150914':selected?.textContent||'三维场景')
+   for(const b of buttons){
+     if(b===selected)b.setAttribute('aria-current','page')
+     else b.removeAttribute('aria-current')
+   }
+   const name=selected?.dataset.route||'lab'
+   const alias=selected?.dataset.tour&&['#classic','#roam'].includes(location.hash)&&roam5.state().route===name
+   const hash=alias?location.hash:'#'+name
+   if(location.hash===hash||(!location.hash&&name==='teach'))return
+   try{
+     history.replaceState(history.state,'',hash)
+     if(window!==parent&&window.frameElement?.id==='gw20-legacy'&&parent.location.hash!==hash)
+       parent.history.replaceState(parent.history.state,'',hash)
+   }catch(_){/* Opaque local file and sandboxed iframe origins may forbid this. */}
+ }
+ const observer=new MutationObserver(reflect)
+ for(const button of buttons)observer.observe(button,{attributes:true,attributeFilter:['class']})
+ observer.observe($('r'),{attributes:true,attributeFilter:['hidden']})
+ observer.observe($('event'),{attributes:true,attributeFilter:['open']})
+
+ function navigate(){
+   closeMenus()
+   const name=location.hash.slice(1)
+   for(const modal of all('dialog[open]'))modal.close()
+   if(name==='lab'){roam5.exit();reflect();return}
+   if(name==='classic'||name==='roam'){
+     roam5.exit();sync6.advanced=name!=='classic';roam5.open(true)
+   }else{
+     if(!sync6.advanced){roam5.exit();sync6.advanced=true}
+     const button=buttons.find(b=>b.dataset.route===name)||$('r-teach')
+     button.click()
+     if(button.dataset.tour){
+       roam5.select(button.dataset.tour,button.dataset.tour==='ground'?2:1)
+       for(const b of buttons)if(b.dataset.tour)b.classList.toggle('on',b===button)
+     }
+   }
+   reflect()
+ }
+ window.addEventListener('hashchange',navigate)
+ navigate()
 }
+setupWorkspaceNav()
 
 ;
 </script><script id="gw-engine9" type="text/plain">// DFT conventions: X[k] = sum x[j] exp(-2 pi i j k / N), inverse divided by N.

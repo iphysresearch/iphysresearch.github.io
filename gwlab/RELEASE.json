@@ -5,7 +5,7 @@
   "entrypoint": "index.html",
   "manifest": {
     "path": "MANIFEST.sha256",
-    "sha256": "fd3fd2c1404a45144570f09b4efac9ab9c6c0a791b61c22db36bcdf730d02fe8"
+    "sha256": "e6afc2c91b0ea8bf881ddc4b3dc6a7dbc57dd4a4ba7eefb62a538d188447e759"
   },
   "api_modes": [
     "static",
@@ -16,6 +16,11 @@
       "path": "components/api_switch20.js",
       "sha256": "0ad857894aea0228aac2573fea440797e62b251e16f559ee0514268a8d0f0888",
       "bytes": 3330
+    },
+    {
+      "path": "components/binary.webp",
+      "sha256": "13188fc6e8c3260aa9f0727b1a6d7c3313bbae8563bb5d332963aba788c42654",
+      "bytes": 803982
     },
     {
       "path": "components/lazy_loader20.js",
@@ -39,18 +44,18 @@
     },
     {
       "path": "components/shell20.js",
-      "sha256": "5753b5b820075aab339dbf1d0b5b7a47a2a586498cbf845057ccefe8d670051e",
-      "bytes": 1964
+      "sha256": "e867d7275246b7daaec29163054b2d741b22737a52cfa77003b99c44769f1aff",
+      "bytes": 1409
     },
     {
       "path": "index.html",
-      "sha256": "6577f2f2b68df7c6d290595834e1dd88f0a29f9232c58faca958827309c4a2ef",
-      "bytes": 1713
+      "sha256": "452beeedc98224ef3259db3e6045c45c86868264608b2611e1da18937ed99d9d",
+      "bytes": 8528
     },
     {
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "9f9fbe01382977360088a0455966ec0df6e146922f155e4217eb3843e293cdb9",
-      "bytes": 43827081
+      "sha256": "3b6137101eedd1d17d4f3dabf10a4ceeb518eaa1a63563b083e7462cc793c435",
+      "bytes": 43842833
     },
     {
       "path": "licenses/THIRD_PARTY.md",
@@ -64,8 +69,8 @@
     },
     {
       "path": "sources/SOURCES.json",
-      "sha256": "31f77d49934516eed1ed3899a0c3543b1e68e1ce7f2a64f7a5d7aada01c48db5",
-      "bytes": 691
+      "sha256": "aaf414f559cfcc1e08a72d3eadab54b1fe56d1a89a838fed163b84d28e64e647",
+      "bytes": 1601
     },
     {
       "path": "sources/controlled_inference_contract18.json",
@@ -76,6 +81,11 @@
       "path": "workers/worker_factory20.js",
       "sha256": "7da165409a0a0e80288996e066bd69445ea89ec8473598657b46427e475ae3f8",
       "bytes": 475
+    },
+    {
+      "path": "workspace.html",
+      "sha256": "f97aa3732ea49458ca448e6360349a9fa72ca84142d5a0be243b14024e947511",
+      "bytes": 1090
     }
   ],
   "licenses": [
@@ -84,5 +94,5 @@
   "sources": [
     "sources/SOURCES.json"
   ],
-  "total_bytes": 43850385
+  "total_bytes": 44678379
 }

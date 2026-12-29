@@ -1,1 +1,106 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>引力波探测虚拟实验室 · v2.0</title><style>body{margin:0;background:#061421;color:#d8e8ef;font:14px system-ui,sans-serif}header{padding:14px 18px;border-bottom:1px solid #24495e;display:flex;gap:18px;flex-wrap:wrap;align-items:center}header h1{font-size:18px;margin:0}.status{color:#86bed1}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select,input{background:#0d2635;color:#d8e8ef;border:1px solid #35647a;padding:5px;border-radius:4px}iframe{display:block;width:100%;height:calc(100vh - 94px);min-height:680px;border:0;background:#061421}small{color:#8db3c2}</style></head><body><header><h1>引力波探测虚拟实验室 · v2.0</h1><span id="gw20-status" class="status">正在读取发布清单</span><div class="bar"><label>推断通道 <select id="gw20-api-mode"><option value="static">公开静态前端</option><option value="controlled-api">受控推断 API</option></select></label><label>API <input id="gw20-api-endpoint" placeholder="https://api.example.org/gwlab" size="28"></label><span id="gw20-api-status"></span></div><small>严格 Bayesian 联合似然、私有模板库和未发表数据仅在受控 API 中运行</small></header><iframe id="gw20-legacy" title="引力波探测虚拟实验室 v1.7" loading="lazy"></iframe><script>window.GWLabV20Config={legacyPath:'./legacy/gwlab-v1.7.html',assetBase:'./'};</script><script src="./components/lazy_loader20.js"></script><script src="./components/registry20.js"></script><script src="./components/api_switch20.js"></script><script src="./components/shell20.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="漫游地面干涉仪与太极星座，在 GW150914 公开数据中对照两座探测器的信号，分析波形与残差。">
+<title>引力波探测虚拟实验室 · GWLab</title>
+<style>
+:root{color-scheme:dark;--sky:#06111f;--ink:#f1f7fe;--mist:#a6bed4;--ice:#92e5ff;--edge:#233c53}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--ice);outline-offset:5px}svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+main{width:min(1190px,88vw);margin:auto;isolation:isolate}
+header,header a,.mark,.jump,.feature,.card h2,footer{display:flex;align-items:center}
+header{height:90px;justify-content:space-between;position:relative;z-index:1}
+.mark{gap:11px;font:650 24px "Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-.7px}
+.mark svg{color:var(--ice);width:39px;height:39px;stroke-width:1.8}
+.jump{font-size:15px;gap:10px;color:#d5e6f6}.jump:hover{color:var(--ice)}
+.arrow{width:20px;height:20px;stroke-width:1.7}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(360px,49vh,535px);padding:30px 0 55px}
+.art{height:auto;width:78%;position:absolute;right:-6%;top:47%;transform:translateY(-50%);z-index:-1}
+h1{font-size:clamp(48px,4.6vw,68px);font-weight:620;letter-spacing:.016em;line-height:1.17;margin:0 0 20px}
+.intro p{font-size:clamp(16px,1.3vw,19px);line-height:1.75;color:#bad1e6;letter-spacing:.018em;margin:0 0 28px}
+.feature{gap:12px;width:fit-content;padding:13px 22px;border-radius:9px;background:#a7eaff;color:#042039;font-size:16px;font-weight:600}
+.feature:hover{background:#d4f6ff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.card{display:block;position:relative;padding:25px 24px 26px;background:#0b1b2ceb;border:1px solid var(--edge);border-radius:15px;--tint:var(--ice);transition:border-color .2s,background .2s}
+.card:hover{background:#102639;border-color:var(--tint)}.card:hover .arrow{color:var(--tint)}
+.card .insignia{width:86px;height:60px;stroke-width:1.5;color:var(--tint);margin-bottom:22px}
+.card .arrow{position:absolute;right:20px;top:24px;color:#86a4be}
+.card h2{font-weight:600;font-size:23px;letter-spacing:.035em;margin:0 0 8px}
+.card p{margin:0;color:var(--mist);font-size:15px;line-height:1.68;text-wrap:pretty}
+.space{--tint:#c5b4ff}.infer{--tint:#ffc589}.catalog{--tint:#88e0cb}
+footer{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:28px 0;color:#849fb9;font-size:13px}
+footer a:hover{text-decoration:underline;color:var(--ink)}
+@media(max-width:1100px){.card{padding:22px 18px}.cards{gap:12px}.card p{font-size:14px}.art{width:85%}.card h2{font-size:20px}}
+@media(max-width:930px){main{width:90vw}.cards{grid-template-columns:repeat(2,1fr)}.hero{min-height:365px}.art{width:85%;right:-5%}.intro p{font-size:15px}.card .insignia{margin-bottom:12px}header{height:76px}}
+@media(max-width:690px){
+ header{height:66px}.mark{font-size:21px;gap:7px}.mark svg{width:32px;height:32px}.jump{font-size:14px;gap:6px}
+ .hero{display:block;padding:0 0 28px}.art{width:110%;position:relative;top:auto;right:auto;transform:none;margin:-24px -5% -12px;display:block}
+ .intro{text-align:center}h1{font-size:clamp(25px,6.85vw,40px);margin:0 0 10px;white-space:nowrap;letter-spacing:0}
+ h1 br{display:none}.intro p{font-size:14px;line-height:1.7;margin-bottom:18px}.feature{margin:auto;font-size:14px;padding:11px 17px}
+ .card{padding:16px 13px 17px;border-radius:12px}.card .insignia{width:62px;height:44px}.card .arrow{right:13px;top:18px;width:17px;height:17px}
+ .cards{gap:10px}.card h2{font-size:18px;letter-spacing:0;margin-bottom:6px}.card p{font-size:13px;line-height:1.6}
+ footer{font-size:12px;padding:20px 0}
+}
+@media(max-width:360px){.card h2{font-size:16px}h1{font-size:23px}.card{padding:14px 10px}.intro p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+ </defs></svg>
+ <header>
+  <div class="mark"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" opacity=".5"/><path d="M1 23H9L12 16 16 30 21 7 26 36 30 15 33 23H43"/></svg>GWLab</div>
+  <a class="jump" href="./workspace.html#teach">实验工作区<svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
+ </header>
+ <section class="hero">
+  <img class="art" width="2385" height="1350" src="./components/binary.webp" alt="双黑洞绕转与引力波向外传播的艺术示意" fetchpriority="high">
+  <div class="intro">
+   <h1>引力波探测<br>虚拟实验室</h1>
+   <p>从地面干涉仪到太极星座，<br>看看双黑洞并合的信号如何被记录和分析。</p>
+   <a class="feature" href="./workspace.html#gw150914">查看 GW150914 双站实测<svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
+  </div>
+ </section>
+ <nav class="cards" aria-label="探测与数据分析">
+  <a class="card ground" href="./workspace.html#ground">
+   <svg class="insignia" viewBox="0 0 92 64" aria-hidden="true">
+    <path opacity=".25" d="M1 34 45 13 89 34 45 56ZM13 28 57 50M25 22 69 44M33 50 77 28M21 44 65 22"/>
+    <path d="M7 23 45 42 83 23M7 18 45 37 83 18M10 17 45 34 79 17"/>
+    <g fill="#102c42"><path d="M2 14 9 11 16 14 9 18ZM2 14V22L9 26 16 22V14M9 18V26M74 14 81 11 88 14 81 18ZM74 14V22L81 26 88 22V14M81 18V26M34 36 45 30 56 36 45 42ZM34 36V46L45 52 56 46V36M45 42V52"/></g>
+    <path stroke-width="2.7" d="M40 36 45 38 50 36"/>
+   </svg>
+   <svg class="arrow" aria-hidden="true"><use href="#go"/></svg><h2>地基探测</h2><p>进入 LIGO 台站，观察干涉仪双臂、光腔和悬挂端镜。</p>
+  </a>
+  <a class="card space" href="./workspace.html#space">
+   <svg class="insignia" viewBox="0 0 92 64" aria-hidden="true">
+    <ellipse transform="rotate(-19 45 33)" cx="45" cy="33" rx="47" ry="17" opacity=".42" stroke-dasharray="3 4"/>
+    <path d="M15 47 51 10 77 46Z"/><path opacity=".5" d="M21 44 51 14 73 44Z"/>
+    <g fill="#201e42"><path d="m15 40 7 4v7l-7 4-7-4v-7Zm36-37 7 4v7l-7 4-7-4V7Zm26 36 7 4v7l-7 4-7-4v-7Z"/></g>
+    <path d="M8 44l7 4 7-4m-7 4v7M44 7l7 4 7-4m-7 4v7M70 43l7 4 7-4m-7 4v7"/>
+   </svg>
+   <svg class="arrow" aria-hidden="true"><use href="#go"/></svg><h2>空基探测</h2><p>跟随太极三星编队，追踪星间激光与自由落体检验质量。</p>
+  </a>
+  <a class="card infer" href="./workspace.html#inference">
+   <svg class="insignia" viewBox="0 0 92 64" aria-hidden="true">
+    <path opacity=".28" d="M2 14H90M2 32H90M2 50H90M14 6V58M36 6V58M58 6V58M80 6V58"/>
+    <path stroke-width="1.9" d="M2 32Q9 24 15 32T26 32Q31 21 36 32T45 32Q49 16 52 32T58 32Q61 6 63 32T67 32Q69-3 71 32T74 32Q76-17 77 32T80 32Q81 3 82 32T84 32Q85 20 86 32T88 32L91 32"/>
+   </svg>
+   <svg class="arrow" aria-hidden="true"><use href="#go"/></svg><h2>事件分析</h2><p>搜索波形模板，推断双星质量和自旋，定位波源天区。</p>
+  </a>
+  <a class="card catalog" href="https://gwosc.org/eventapi/html/" target="_blank" rel="noopener">
+   <svg class="insignia" viewBox="0 0 92 64" aria-hidden="true">
+    <ellipse cx="46" cy="32" rx="43" ry="23"/><g opacity=".45"><ellipse cx="46" cy="32" rx="29" ry="23"/><ellipse cx="46" cy="32" rx="13" ry="23"/><path d="M3 32H89M10 19H82M10 45H82"/></g>
+    <g fill="currentColor" stroke="none"><circle cx="50" cy="18" r="2.3"/><circle cx="22" cy="38" r="2.4"/><circle cx="70" cy="40" r="2.5"/><circle cx="38" cy="26" r="2.7"/><circle cx="47" cy="44" r="1.6"/><circle cx="29" cy="22" r="1.3"/><circle cx="74" cy="27" r="1.7"/><circle cx="40" cy="40" r="1.3"/></g>
+    <path d="m60 22 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Z" fill="currentColor"/>
+   </svg>
+   <svg class="arrow" aria-hidden="true"><use href="#out"/></svg><h2>公开数据目录</h2><p>前往 GWOSC，查阅引力波事件参数并下载开放应变数据。</p>
+  </a>
+ </nav>
+ <footer><span>三维场景为示意，实测应变来自 GWOSC</span><a href="./sources/SOURCES.json">数据与模型来源</a></footer>
+</main>
+</body>
+</html>

@@ -6,7 +6,7 @@
       "id": "gwlab-v1.7",
       "kind": "local-legacy-bundle",
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "9f9fbe01382977360088a0455966ec0df6e146922f155e4217eb3843e293cdb9"
+      "sha256": "3b6137101eedd1d17d4f3dabf10a4ceeb518eaa1a63563b083e7462cc793c435"
     },
     {
       "id": "gwosc-catalog",
@@ -25,6 +25,34 @@
       "kind": "embedded-dependency",
       "version": "0.4.2",
       "license": "see bundled notice"
+    },
+    {
+      "id": "GW150914",
+      "kind": "H1/L1 strain",
+      "release": "LOSC_4_V2",
+      "url": "https://gwosc.org/events/GW150914/",
+      "doi": "10.7935/K5MW2F23",
+      "license": "CC BY 4.0",
+      "analysis": "Cropped strain and 35–350 Hz forward-backward bandpass with 6 stopbands. Arrival time reference from Fig. 1 in https://arxiv.org/pdf/1602.03837"
+    },
+    {
+      "id": "IMRPhenomT",
+      "kind": "Template",
+      "source": "LALSuite 7.26.1",
+      "url": "https://arxiv.org/abs/2004.08302",
+      "detector_frame_masses_solar": [
+        36,
+        29
+      ],
+      "distance_mpc": 410,
+      "inclination_deg": 45,
+      "spin": 0,
+      "fit": "Unweighted time domain least squares in two quadratures per site. No instrumental recalibration."
+    },
+    {
+      "id": "GWLab-cover",
+      "kind": "Original schematic illustration",
+      "path": "components/binary.webp"
     }
   ]
 }
