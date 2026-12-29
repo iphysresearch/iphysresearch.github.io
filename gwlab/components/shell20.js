@@ -22,6 +22,23 @@
       };
       root.addEventListener('hashchange',sync);
       sync();
+      // A shared link can open one named experiment. Handle only controls of
+      // its initial route, after the real iframe has initialized its stores.
+      const query=new URL(root.location.href).searchParams,view=query.get('view');
+      const doc=frame.contentDocument, el=k=>doc.getElementById('gw-'+k);
+      const input=(elm,v,type)=>{
+        if(!elm || elm.value===v)return;
+        elm.value=v;
+        elm.dispatchEvent(new frame.contentWindow.Event(type,{bubbles:true}));
+      };
+      if(route()==='#inference'&&view==='dwd')doc.querySelector('[data-mode9=space]')?.click();
+      if(route()==='#space'&&view==='mosa')input(el('r-path'),'30000','input');
+      if(route()==='#gw150914'&&view==='merger'){
+        const pos=query.get('frame'),field=query.get('field'),nr=query.get('nr');
+        if(/^[0-9]{1,3}$/.test(pos)&&Number(pos)<=916)input(el('mindex'),pos,'input');
+        if(['ricci','enn','wave','rays','volume','radiation'].includes(field))input(el('nrfield'),field,'change');
+        if(['0180','0305','0306'].includes(nr))input(el('nrcase'),nr,'change');
+      }
     } catch (err) {
       // file:// frames have opaque origins. Initial route is in src.
       if (location.protocol!=='file:') { delayed(); return; }

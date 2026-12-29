@@ -53,3 +53,21 @@ GWLab resampled and quantized the apparent-horizon coordinates and fields,
 derived finite-radius Weyl-mode traces and projected extrapolated strain modes
 for comparison with GW150914. See sources/SOURCES.json for full attribution
 and input digests. Calculations and visualizations are adaptations by GWLab.
+
+Additional simulations from the SXS Collaboration are distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- Jonathan Blackman, Larry Kidder, Harald Pfeiffer et al., [SXS:BBH:0180 v1, Lev4](https://doi.org/10.5281/zenodo.1214859).
+- Larry Kidder, Harald Pfeiffer, Mark Scheel et al., [SXS:BBH:0306 v1, Lev4](https://doi.org/10.5281/zenodo.1214432).
+
+GWLab derived trajectories, horizon surfaces, curvatures and detector projections
+for both comparison runs. For all three runs GWLab reconstructed the quadrupolar
+radiation field from 14 finite-radius extraction spheres. See sources/SOURCES.json
+for author lists and input checksums. The frozen-metric lensing calculation,
+synthetic reference sky and near-zone volume are GWLab models.
+
+## Optical instrument reference
+
+Olaf Hartwig, *Instrumental Modelling and Noise Reduction Algorithms for the
+Laser Interferometer Space Antenna*, Leibniz Universität Hannover, 2021,
+figures 3.5, 3.6 and 5.1. GWLab created original optical schematics.
