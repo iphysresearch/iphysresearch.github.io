@@ -1136,7 +1136,7 @@ function startTaiji(S, DATA) {
  <canvas id="gw-record" aria-label="H1 与 L1 实测应变，点击查看游标数据"></canvas>
  <div class="gw-row gw-evlegend"><b>H1 时频图</b><span>带通后 · 相对峰值</span><div class="gw-key">−40 dB<i></i>0</div></div>
  <canvas id="gw-spectrum" aria-label="H1 短时傅里叶时频图，点击改变游标"></canvas>
- <div id="gw-evtime">相对事件参考时间 / ms</div>
+ <div id="gw-evtime">相对滤波 H1 包络峰 / ms（GPS 事件时标保留）</div>
  <div class="gw-row gw-evlegend"><b>模拟双黑洞</b><span>h₊ · 包络峰平移到 0 ms</span><output id="gw-simscale"></output></div>
  <canvas id="gw-compare" aria-label="独立模拟曲线，峰值居中"></canvas>
  <div class="gw-row" id="gw-evread"><output id="gw-probe"></output><output id="gw-hprobe"></output><output id="gw-lprobe"></output></div>
@@ -41611,8 +41611,20 @@ function setupObservation(){
  const dialog=$('event'),test=$('lags')
  let probe=-.042,lag=E.publishedLagMs,kind='filtered',flip=true,heat=null
  let window4=E.window
+ // Use one explicit display clock for every panel. The catalog GPS remains the
+ // physical anchor. The filtered H1 envelope peak supplies a deterministic
+ // display zero so the measured time series, spectrogram and independent IMR
+ // curve share the same horizontal reference.
+ const referenceSeries=E.filtered?.H1||E.raw.H1
+ const referenceLo=Math.max(0,Math.ceil((E.window[0]-E.t0)*fs))
+ const referenceHi=Math.min(referenceSeries.length,Math.floor((E.window[1]-E.t0)*fs))
+ let referenceIndex=referenceLo
+ for(let j=referenceLo;j<referenceHi;j++)if(Math.abs(referenceSeries[j])>Math.abs(referenceSeries[referenceIndex]))referenceIndex=j
+ const displayReference=E.t0+referenceIndex/fs
+ const tPhysicalAt=j=>E.t0+j/fs
+ const tAt=j=>tPhysicalAt(j)-displayReference
+ const displayToIndex=t=>(t+displayReference-E.t0)*fs
  const shifts=Array.from({length:81},(_,j)=>(j-40)*1000/fs)
- const tAt=j=>E.t0+j/fs
  function sample(series,j){
    const i=Math.floor(j),f=j-i
    if(i<0||i>=series.length)return NaN
@@ -41621,7 +41633,8 @@ function setupObservation(){
  function pearson(type,ms,rev){
    const a=E[type],d=ms*fs/1e3,sg=rev?-1:1
    let x=0,y=0,xx=0,yy=0,xy=0,n=0
-   for(let j=Math.ceil((window4[0]-E.t0)*fs);tAt(j)<window4[1];j++){
+   const physicalLo=window4[0]+displayReference,physicalHi=window4[1]+displayReference
+   for(let j=Math.ceil((physicalLo-E.t0)*fs);tPhysicalAt(j)<physicalHi;j++){
      const u=a.H1[j],v=sg*sample(a.L1,j+d)
      x+=u;y+=v;xx+=u*u;yy+=v*v;xy+=u*v;n++
    }
@@ -41644,7 +41657,8 @@ function setupObservation(){
        cr.push(win*Math.cos(ph));ci.push(win*Math.sin(ph))
      }
      for(let i=0;i<nx;i++){
-       const ix=Math.round((lo+seconds*i/(nx-1)-E.t0)*fs-(N-1)/2)
+       const displayCenter=lo+seconds*i/(nx-1)
+       const ix=Math.round(displayToIndex(displayCenter)-(N-1)/2)
        let x=0,y=0
        for(let j=0;j<N;j++){x+=cr[j]*a[ix+j];y+=ci[j]*a[ix+j]}
        const u=Math.hypot(x,y);db.push(u);peak=Math.max(peak,u)
@@ -41687,7 +41701,7 @@ function setupObservation(){
    const simulated=id==='compare',curves=simulated?[[]]:[[],[]],col=simulated?['#c4a6ff']:color
    const data=E[kind]
    const m0=(A+B)/2
-   for(let i=Math.ceil((lo-E.t0)*fs);tAt(i)<=hi;i++){
+   for(let i=Math.ceil(displayToIndex(lo));tAt(i)<=hi;i++){
      if(simulated)curves[0].push([X(tAt(i)),demo.at(demo.tPeak+tAt(i)).plus])
      else{
        curves[0].push([X(tAt(i)),data.H1[i]])
@@ -41722,17 +41736,17 @@ function setupObservation(){
    write('lag',signed(lag,3)+' ms')
    write('llabel',(flip?'−':'')+'L1'+(lag?' · 已移时':''))
    write('process',kind==='raw'?'已标定应变，保留仪器谱线和低频变化。下方时频图始终显示滤波后的 H1。':'35–350 Hz 双向带通，另去除六段窄带谱线。时频图使用 46.9 ms Hann 窗。')
-   const i=(probe-E.t0)*fs
+   const i=displayToIndex(probe)
    write('probe',signed(probe*1000,2)+' ms')
    write('hprobe','H1  '+sci(sample(E[kind].H1,i)))
    write('lprobe',(flip?'−':'')+'L1  '+sci((flip?-1:1)*sample(E[kind].L1,i+lag*fs/1000)))
-   write('evmethod','Δt = tL1 − tH1。比较 H1(t) 和所选符号的 L1(t + Δt)。浅色区域为当前窗口。点「相关峰」会切到滤波、反相并重新估算。')
+   write('evmethod','显示零点取滤波 H1 包络峰，GPS '+signed(displayReference,6)+' s 相对事件时标。Δt = tL1 − tH1。比较 H1(t) 和所选符号的 L1(t + Δt)。浅色区域为当前窗口。点「相关峰」会切到滤波、反相并重新估算。')
    traces('record');sheet('spectrum').pointer();traces('compare');curve()
  }
  function open(){
    if(dialog.open)return
    stopSweep();cancelShot();s.playing=false;dirty=true
-   write('evidence','GWOSC / LIGO · LOSC_4_V2 · CC BY 4.0 · doi:10.7935/K5MW2F23。实测曲线经过裁切和可选滤波。模拟使用 36 + 29 M☉、410 Mpc、倾角 45°，独立标尺，仅比较形态。相关峰受窗口和滤波影响，不能代替正式的事件参数估计。')
+   write('evidence','GWOSC / LIGO · LOSC_4_V2 · CC BY 4.0 · doi:10.7935/K5MW2F23。实测曲线经过裁切和可选滤波。横轴统一使用滤波 H1 包络峰作为显示零点，GPS 事件时标保留在说明和 CSV 中。模拟使用 36 + 29 M☉、410 Mpc、倾角 45°，独立标尺，仅比较形态。相关峰受窗口和滤波影响，不能代替正式的事件参数估计。')
    dialog.showModal();dialog.scrollTop=0;paint()
  }
  $('observe').onclick=$('real').onclick=open
@@ -41767,10 +41781,10 @@ function setupObservation(){
    el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))drag(e)}
  }
  $('evCSV').onclick=()=>{
-   const rows=['gps_reference,offset_s,H1_raw,L1_raw,H1_filtered,L1_filtered,selected_filter,L1_minus_H1_ms,sign_L1,H1_display,L1_display,independent_imr_h_plus,correlation_start_s,correlation_end_exclusive_s']
+   const rows=['gps_reference,offset_s,display_offset_s,display_reference_offset_s,H1_raw,L1_raw,H1_filtered,L1_filtered,selected_filter,L1_minus_H1_ms,sign_L1,H1_display,L1_display,independent_imr_h_plus,correlation_start_s,correlation_end_exclusive_s']
    for(let i=0;i<E.raw.H1.length;i++){
-     const t=tAt(i),v=sample(E[kind].L1,i+lag*fs/1000),u=demo.at(demo.tPeak+t)
-     rows.push([E.gps,t,E.raw.H1[i],E.raw.L1[i],E.filtered.H1[i],E.filtered.L1[i],kind,lag,flip?-1:1,E[kind].H1[i],Number.isFinite(v)?(flip?-v:v):'',u.inSupport?u.plus:'',...window4].join(','))
+     const physical=tPhysicalAt(i),display=tAt(i),v=sample(E[kind].L1,i+lag*fs/1000),u=demo.at(demo.tPeak+display)
+     rows.push([E.gps,physical,display,displayReference,E.raw.H1[i],E.raw.L1[i],E.filtered.H1[i],E.filtered.L1[i],kind,lag,flip?-1:1,E[kind].H1[i],Number.isFinite(v)?(flip?-v:v):'',u.inSupport?u.plus:'',...window4].join(','))
    }
    saveContent(rows.join('\r\n')+'\r\n','csv','text/csv;charset=utf-8','GW150914-LOSC-V2')
  }
@@ -49482,7 +49496,19 @@ roam5=setupRoaming5()
 window.gwLab={s,roam:roam5,get sensing(){return sensing},get geometry(){return g},get sky(){return sky},get wave(){return m},get projection(){return w},get links(){return links},go,refresh}
 requestAnimationFrame(frame)
 
-if(location.hash!=='#lab'){roam5.open(true);if(default6)roam5.joint(true);else if(location.hash==='#chain')roam5.chain.show(true);else if(location.hash==='#discovery')roam5.lab.show(true);else if(location.hash==='#inference')roam5.infer.show(true);else if(!['#roam','#classic'].includes(location.hash))roam5.teach.show(true)}
+if(location.hash!=='#lab'){
+ roam5.open(true)
+ if(default6)roam5.joint(true)
+ else if(location.hash==='#chain')roam5.chain.show(true)
+ else if(location.hash==='#discovery')roam5.lab.show(true)
+ else if(location.hash==='#inference')roam5.infer.show(true)
+ else if(location.hash==='#ground'||location.hash==='#space'){
+   roam5.teach.show(true)
+   const tour=location.hash.slice(1)
+   setTimeout(()=>document.querySelector(`button[data-tour="${tour}"]`)?.click(),0)
+ }
+ else if(!['#roam','#classic'].includes(location.hash))roam5.teach.show(true)
+}
 
 ;
 </script><script id="gw-engine9" type="text/plain">// DFT conventions: X[k] = sum x[j] exp(-2 pi i j k / N), inverse divided by N.
