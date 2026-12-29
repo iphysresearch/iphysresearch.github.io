@@ -49482,7 +49482,19 @@ roam5=setupRoaming5()
 window.gwLab={s,roam:roam5,get sensing(){return sensing},get geometry(){return g},get sky(){return sky},get wave(){return m},get projection(){return w},get links(){return links},go,refresh}
 requestAnimationFrame(frame)
 
-if(location.hash!=='#lab'){roam5.open(true);if(default6)roam5.joint(true);else if(location.hash==='#chain')roam5.chain.show(true);else if(location.hash==='#discovery')roam5.lab.show(true);else if(location.hash==='#inference')roam5.infer.show(true);else if(!['#roam','#classic'].includes(location.hash))roam5.teach.show(true)}
+if(location.hash!=='#lab'){
+ roam5.open(true)
+ if(default6)roam5.joint(true)
+ else if(location.hash==='#chain')roam5.chain.show(true)
+ else if(location.hash==='#discovery')roam5.lab.show(true)
+ else if(location.hash==='#inference')roam5.infer.show(true)
+ else if(location.hash==='#ground'||location.hash==='#space'){
+   roam5.teach.show(true)
+   const tour=location.hash.slice(1)
+   setTimeout(()=>document.querySelector(`button[data-tour="${tour}"]`)?.click(),0)
+ }
+ else if(!['#roam','#classic'].includes(location.hash))roam5.teach.show(true)
+}
 
 ;
 </script><script id="gw-engine9" type="text/plain">// DFT conventions: X[k] = sum x[j] exp(-2 pi i j k / N), inverse divided by N.

@@ -5,7 +5,7 @@
   "entrypoint": "index.html",
   "manifest": {
     "path": "MANIFEST.sha256",
-    "sha256": "0ddc7815a46b55158639c3149fb10a57a7cfcc09f4e59de3cc3b8911014e825d"
+    "sha256": "38a63c72e5e9f19444e33c2e72cf106409540fe216fa932343efe42c8bd3270d"
   },
   "api_modes": [
     "static",
@@ -49,8 +49,8 @@
     },
     {
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "b52faa906019d57df40970591aef7dea18f2d70ffcd0204334a4226a45946637",
-      "bytes": 43825569
+      "sha256": "8442f74f741c480f6e4703e348c36244d548d7fd441a2927214fad6969cc0b56",
+      "bytes": 43825790
     },
     {
       "path": "licenses/THIRD_PARTY.md",
@@ -64,7 +64,7 @@
     },
     {
       "path": "sources/SOURCES.json",
-      "sha256": "4bdd4e2f8ff97b7fe4c1c566c7b63f011964e886535672f841a4ca6197af004b",
+      "sha256": "3aab1ddb0b00e0b2d737f18629522e240d03245789129aa1119c28237d726ece",
       "bytes": 691
     },
     {
@@ -84,5 +84,5 @@
   "sources": [
     "sources/SOURCES.json"
   ],
-  "total_bytes": 43848873
+  "total_bytes": 43849094
 }
