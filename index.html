@@ -22,6 +22,20 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style id="gwlab-home-style">
+			#gwlab-direct{max-width:1120px;margin:2.6rem auto 1.8rem;padding:0 1.25rem;color:#fff;position:relative;z-index:2}
+			#gwlab-direct .gwlab-kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:#9fd8ec;margin:0 0 .45rem}
+			#gwlab-direct h2{margin:.15rem 0 .55rem;font-size:1.75rem}
+			#gwlab-direct .gwlab-lead{max-width:780px;color:rgba(255,255,255,.78);margin:0 0 1.2rem}
+			.gwlab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+			.gwlab-card{display:block;padding:1rem;border:1px solid rgba(159,216,236,.34);background:rgba(5,22,36,.74);border-radius:.45rem;transition:transform .2s,border-color .2s,background .2s}
+			.gwlab-card:hover{transform:translateY(-2px);border-color:#9fd8ec;background:rgba(10,42,61,.9)}
+			.gwlab-card strong{display:block;color:#fff;margin-bottom:.25rem}.gwlab-card span{display:block;color:rgba(255,255,255,.68);font-size:.82rem;line-height:1.45}
+			.gwlab-links{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}.gwlab-links a{font-size:.78rem}
+			@media screen and (max-width:900px){.gwlab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+			@media screen and (max-width:520px){#gwlab-direct{margin-top:1.5rem}.gwlab-grid{grid-template-columns:1fr}}
+		</style>
+
 		<script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/9fc96c0c089d4508de8f618a5/a064ee28e34f00ca929271c58.js");</script>
 	</head>	
 	<body class="is-preload">
@@ -59,6 +73,24 @@
 							</ul>
 						</nav>
 					</header>
+
+				<section id="gwlab-direct" aria-labelledby="gwlab-direct-title">
+					<p class="gwlab-kicker">Research interface · v2.0</p>
+					<h2 id="gwlab-direct-title">引力波探测虚拟实验室</h2>
+					<p class="gwlab-lead">从波源、探测器响应到科学推断的统一入口。公开页面展示可复现的教学近似和描述性汇总，严格 Bayesian 推断通过受控 API 接入。</p>
+					<div class="gwlab-grid">
+						<a class="gwlab-card" href="./gwlab/"><strong>进入线上实验室</strong><span>v2.0 shell、legacy 交互、三维漫游与事件分析</span></a>
+						<a class="gwlab-card" href="./gwlab/legacy/gwlab-v1.7.html"><strong>地基与空基探测</strong><span>地面干涉仪、太极星座、数字孪生和响应链路</span></a>
+						<a class="gwlab-card" href="./gwlab/sources/API_CONTRACT.md"><strong>科学推断分层</strong><span>教学近似、pooled summary、sample-grid consensus 和严格后验契约</span></a>
+						<a class="gwlab-card" href="./gwlab/RELEASE.json"><strong>发布与数据来源</strong><span>版本、SHA 清单、来源、许可证和回滚元数据</span></a>
+					</div>
+					<div class="gwlab-links" aria-label="GWLab 快速链接">
+						<a class="button small primary" href="./gwlab/">探索事件</a>
+						<a class="button small" href="./gwlab/legacy/gwlab-v1.7.html">单事件与多事件</a>
+						<a class="button small" href="https://gwosc.org/eventapi/html/" target="_blank" rel="noopener">GWOSC 事件目录</a>
+						<a class="button small" href="./gwlab/licenses/THIRD_PARTY.md">许可证</a>
+					</div>
+				</section>
 
 				<!-- Main -->
 					<div id="main">
