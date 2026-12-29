@@ -96,7 +96,7 @@
     if(response.contract!==CONTRACT)errors.push('contract');
     if(response.access!=='controlled')errors.push('access');
     if(response.level!=='strict_bayesian')errors.push('level');
-    if(!isObj(response.provenance)||!response.provenance.data_hash||!response.provenance.model_hash)errors.push('provenance');
+    if(!isObj(response.provenance)||!response.provenance.data_hash||!response.provenance.model_hash||!response.provenance.template_bank_hash||!response.provenance.api_run_id)errors.push('provenance');
     const report=audit({...response,level:'strict_bayesian'});
     if(!report.passed)errors.push('likelihood_audit');
     return {accepted:errors.length===0,errors,audit:report,response:errors.length?null:response};
