@@ -5,9 +5,9 @@
   "entrypoint": "index.html",
   "manifest": {
     "path": "MANIFEST.sha256",
-    "sha256": "f7605c45254958231fe888d738b7759ee46406a02b431694f40564a13ebdffed"
+    "sha256": "2630deed2185801177a29c42ab5831fdcc88c1b3a49a2a3ab2b1bf3c3c834a64"
   },
-  "revision": "gw150914-posterior-21",
+  "revision": "gw150914-network-22",
   "api_modes": [
     "static"
   ],
@@ -54,13 +54,13 @@
     },
     {
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "b59d2f5ea8310cf1f337820d3e65df8eb30af6ba4b403b2ba51e8c5015f8561d",
-      "bytes": 45116588
+      "sha256": "a712fbae40678ba5c60d52c4cd32bbc2e2cda1c758e52a0e9eb9b3a71716ef39",
+      "bytes": 48064950
     },
     {
       "path": "licenses/THIRD_PARTY.md",
-      "sha256": "e7df762a863f564a14a30dad81f403c30b9dd527cc012700161a91b49e096614",
-      "bytes": 1554
+      "sha256": "76d0c337044bc9c86d5a8b900ff545ae927cee31547487e32776309e6bd4ed52",
+      "bytes": 3370
     },
     {
       "path": "sources/API_CONTRACT.md",
@@ -69,8 +69,8 @@
     },
     {
       "path": "sources/SOURCES.json",
-      "sha256": "6477f9287200dc79d72e9c7043a657114efbbf273c550364bb2e230d68f5f278",
-      "bytes": 3309
+      "sha256": "7dc91abb5d4051df33fe9b4a91eab4e96b82be4b185a940945734e573ffaf6a0",
+      "bytes": 4767
     },
     {
       "path": "sources/controlled_inference_contract18.json",
@@ -84,8 +84,8 @@
     },
     {
       "path": "workspace.html",
-      "sha256": "6bff52101c61c342f23bd76f87d8a82970111fc228d68a88dbd22deae828f392",
-      "bytes": 1100
+      "sha256": "cd89ac917ce753487ef6f28fae56b673e150b57f840ba777d481260fd73c4bc8",
+      "bytes": 1096
     }
   ],
   "licenses": [
@@ -94,5 +94,5 @@
   "sources": [
     "sources/SOURCES.json"
   ],
-  "total_bytes": 45954631
+  "total_bytes": 48906263
 }

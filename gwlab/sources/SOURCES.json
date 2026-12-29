@@ -6,7 +6,7 @@
       "id": "gwlab-v1.7",
       "kind": "local-legacy-bundle",
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "b59d2f5ea8310cf1f337820d3e65df8eb30af6ba4b403b2ba51e8c5015f8561d"
+      "sha256": "a712fbae40678ba5c60d52c4cd32bbc2e2cda1c758e52a0e9eb9b3a71716ef39"
     },
     {
       "id": "gwosc-catalog",
@@ -104,6 +104,49 @@
       "url": "https://gwosc.org/events/GW150914/",
       "license": "CC BY 4.0",
       "spectrum": "512 s excluding central 32 s, 254 4s Hann windows, 50% overlap, corrected median. Alternate PSD from C01:IMRPhenomXPHM."
+    },
+    {
+      "id": "GW150914-coherent",
+      "kind": "public-derived",
+      "license": "CC BY 4.0",
+      "analysis": "Fixed template with jointly fitted complex response and geocentric epoch. Matched paired controls, no FAR.",
+      "inputs": [
+        "GW150914",
+        "GW150914-IMRPhenomXPHM",
+        "GW150914-Welch"
+      ],
+      "embedded_payload_sha256": "e71180214f289a51c64f604cdfaec7cbeb4c090f2642093e1a569370abb07937"
+    },
+    {
+      "id": "GW150914-constant-Q",
+      "kind": "public-derived",
+      "license": "CC BY 4.0",
+      "analysis": "Windowed from 4s spectral data. Q=8 and 16. 72 frequencies, 35-448 Hz, same energy normalization.",
+      "inputs": [
+        "GW150914",
+        "GW150914-IMRPhenomXPHM",
+        "GW150914-Welch"
+      ],
+      "embedded_payload_sha256": "b95357b23835f66006997fc45855acbd78462eb64d595b3842b35552aec4ce15"
+    },
+    {
+      "id": "GW150914-mode22",
+      "kind": "public-derived",
+      "license": "CC BY 4.0",
+      "analysis": "IMRPhenomXPHM J-frame dominant mode, Keplerian separation proxy in inspiral only.",
+      "inputs": [
+        "GW150914",
+        "GW150914-IMRPhenomXPHM",
+        "GW150914-Welch"
+      ],
+      "embedded_payload_sha256": "c7d7c72f59cb5ec17d38bbbf341180cd779e774cadd3626b274a5bb2264bb154"
+    },
+    {
+      "id": "katex",
+      "version": "0.16.25",
+      "kind": "math-typesetting",
+      "license": "MIT",
+      "url": "https://github.com/KaTeX/KaTeX"
     }
   ]
 }

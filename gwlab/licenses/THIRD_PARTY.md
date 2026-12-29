@@ -14,3 +14,32 @@ The v2.0 release does not ship private template banks, private posterior samples
 ## GW150914 waveform reconstruction
 
 The LIGO Scientific Collaboration and the Virgo Collaboration provide the [GWOSC GW150914 release](https://gwosc.org/events/GW150914/) and [GWTC-2.1 v2 parameter estimation data](https://doi.org/10.5281/zenodo.6513631) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GWLab uses LOSC_4_V2 strain, off-source spectra, and the C01:IMRPhenomXPHM branch of the public nocosmo release. GWLab computed the Welch PSD, whitened comparisons, antenna projections, pointwise signal quantiles, residuals, and single-template matched-filter traces offline. These derived products are available under CC BY 4.0. The reconstruction uses LALSuite and does not imply endorsement or reproduce the full search or parameter-estimation pipeline.
+
+## GW150914 network and three-dimensional viewer
+
+Credit for the event and control inputs belongs to the LIGO Scientific Collaboration and Virgo Collaboration (CC BY 4.0, links above). GWLab derived the coherent fits, residual statistics, constant-Q maps, and individual waveform modes used for the time-synchronized binary illustration from these public inputs. The Q transform uses analytic bi-square frequency windows and a fixed Gaussian-noise energy normalization. Its numerical implementation is independent of GWpy. The scene is illustrative. All numerical products were computed offline.
+
+## KaTeX
+
+KaTeX 0.16.25 produces static formula markup and embedded fonts. See https://github.com/KaTeX/KaTeX.
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
