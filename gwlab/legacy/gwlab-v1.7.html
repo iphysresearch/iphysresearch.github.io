@@ -2158,6 +2158,16 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
 /* v1.4 true HEALPix sky posterior */
 #gw-u #gw-u-healpix{display:block;width:100%;height:300px;background:#061421;border:1px solid #93c4f01c;border-radius:6px;margin:8px 0 10px}
 
+
+/* v1.2 final narrow-header fit override */
+@media(max-width:580px){
+ #gw .r-header{height:89px;display:flex;align-items:flex-start;justify-content:space-between;padding:9px 7px}
+ #gw .r-header .gw-brand{max-width:27%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #gw .r-direct-nav{top:8px;left:auto;right:7px;gap:2px}
+ #gw .r-tabs{top:43px;left:5px;right:5px;inset:auto 5px 0;position:absolute;height:46px;gap:1px;justify-content:space-evenly}
+ #gw .r-direct-nav button{font-size:10px!important;padding:4px!important}
+ #gw .r-tabs button{font-size:11px!important;padding-inline:4px!important}
+}
 </style>
 <script>var hdf5 = (() => {
   var __defProp = Object.defineProperty;
