@@ -43,3 +43,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Numerical relativity
+
+Larry Kidder, Harald Pfeiffer, Mark Scheel et al. (SXS Collaboration),
+[Binary black-hole simulation SXS:BBH:0305, v1, Lev6](https://doi.org/10.5281/zenodo.1215528),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+GWLab resampled and quantized the apparent-horizon coordinates and fields,
+derived finite-radius Weyl-mode traces and projected extrapolated strain modes
+for comparison with GW150914. See sources/SOURCES.json for full attribution
+and input digests. Calculations and visualizations are adaptations by GWLab.

@@ -6,7 +6,7 @@
       "id": "gwlab-v1.7",
       "kind": "local-legacy-bundle",
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "a712fbae40678ba5c60d52c4cd32bbc2e2cda1c758e52a0e9eb9b3a71716ef39"
+      "sha256": "d6c3fbc9bae5014355ec806c5f80310d5b4ea4da41b7e35b5c20b51c9abacff7"
     },
     {
       "id": "gwosc-catalog",
@@ -147,6 +147,56 @@
       "kind": "math-typesetting",
       "license": "MIT",
       "url": "https://github.com/KaTeX/KaTeX"
+    },
+    {
+      "id": "SXS:BBH:0305",
+      "kind": "public-derived",
+      "version": "v1 / Lev6",
+      "doi": "10.5281/zenodo.1215528",
+      "url": "https://zenodo.org/records/1215528",
+      "authors": [
+        "Kidder, Larry",
+        "Pfeiffer, Harald",
+        "Scheel, Mark",
+        "Boyle, Michael",
+        "Hemberger, Dan",
+        "Lovelace, Geoffrey",
+        "Szilagyi, Bela"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "analysis": "Apparent horizon surfaces and two surface curvature fields resampled in SpEC coordinates. Six simultaneous extraction spheres for the (2,2) Weyl mode. N2 strain modes l=2..4 excluding m=0 projected onto H1/L1. Mass scaling and mode-peak registration for comparison only. Not an event-specific NR solution or a simultaneous near/far slice.",
+      "inputs": {
+        "metadata.json": {
+          "sha256": "d3d7bcdecd94586a2393c318b7be0498be791209f10336288e95ea6e8f15c62c",
+          "zenodo": "md5:a12bdea8cdc64fdde6917c34674413c8"
+        },
+        "Horizons.h5": {
+          "sha256": "2357208db3cd22a11d231646c435133f13c85140c5abbe5d1ed032f4582b948e",
+          "zenodo": "md5:13a181e9d1c87478c4a1be76c5c5d546"
+        },
+        "HorizonsDump.h5": {
+          "sha256": "685ad56d75ed97669afa741bd2ffb69ea91e6a3a33e8db271c75bee1d173c4d9",
+          "zenodo": "md5:4cc209553c088590d4bf72817c5fe8c6"
+        },
+        "rhOverM_Asymptotic_GeometricUnits_CoM.h5": {
+          "sha256": "e6d70f7290e5ec64e937415ebc028221639ce001e1be3aeb728e3b6b6caf3ab9",
+          "zenodo": "md5:287f9cf45c3fede8db7154fcd9ffd51c"
+        },
+        "rMPsi4_Asymptotic_GeometricUnits_CoM.h5": {
+          "sha256": "d97ff5cf3824d0af6a1f22812b6bdcb7aabb8653aacdbb1e605fc108afae1265",
+          "zenodo": "md5:c9d4552c0f37f48932dbe470abbcdf79"
+        },
+        "rPsi4_FiniteRadii_CodeUnits.h5": {
+          "sha256": "7334c74800f510380d0cc460234357b2ec1ab0ba09f39c819be9882318d6c749",
+          "zenodo": "md5:6ee4cd0720fcaf7504bddb9558ff338a"
+        }
+      },
+      "embedded_payload_sha256": {
+        "projection.json": "2b5bfe1d3640d650d1f7020bbee17773a297c98f08c6c75f9b34252e157d6db5",
+        "propagation/propagation.json": "4a5b50c93c7720bc853f7751d3160d8afbd015e6b2851b203424891fb072dcc0",
+        "horizons/horizons.json": "e855be25ff6f67197acd514401987833b42d9e491302d817290a312584ed5b26"
+      }
     }
   ]
 }

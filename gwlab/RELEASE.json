@@ -5,9 +5,9 @@
   "entrypoint": "index.html",
   "manifest": {
     "path": "MANIFEST.sha256",
-    "sha256": "2630deed2185801177a29c42ab5831fdcc88c1b3a49a2a3ab2b1bf3c3c834a64"
+    "sha256": "50521c470705c9314ed104d5400ca4203b886999f80f96c7abb4ddba20bfbb1a"
   },
-  "revision": "gw150914-network-22",
+  "revision": "gw150914-nr-23",
   "api_modes": [
     "static"
   ],
@@ -44,23 +44,23 @@
     },
     {
       "path": "components/shell20.js",
-      "sha256": "e867d7275246b7daaec29163054b2d741b22737a52cfa77003b99c44769f1aff",
-      "bytes": 1409
+      "sha256": "df26b02ab2c9262b8bb42275f8a8331fc19a7977ea97699a1a48ee7a14dd645d",
+      "bytes": 1649
     },
     {
       "path": "index.html",
-      "sha256": "452beeedc98224ef3259db3e6045c45c86868264608b2611e1da18937ed99d9d",
-      "bytes": 8528
+      "sha256": "8173708d55f277b6e970a45404a2060dd87680fa5712796a4a844c07357c829d",
+      "bytes": 8453
     },
     {
       "path": "legacy/gwlab-v1.7.html",
-      "sha256": "a712fbae40678ba5c60d52c4cd32bbc2e2cda1c758e52a0e9eb9b3a71716ef39",
-      "bytes": 48064950
+      "sha256": "d6c3fbc9bae5014355ec806c5f80310d5b4ea4da41b7e35b5c20b51c9abacff7",
+      "bytes": 52408364
     },
     {
       "path": "licenses/THIRD_PARTY.md",
-      "sha256": "76d0c337044bc9c86d5a8b900ff545ae927cee31547487e32776309e6bd4ed52",
-      "bytes": 3370
+      "sha256": "69b629b4fc8001c82efc5bc3e738e19d7e4f89b8178cc01d80ef1f56666e97de",
+      "bytes": 3928
     },
     {
       "path": "sources/API_CONTRACT.md",
@@ -69,8 +69,8 @@
     },
     {
       "path": "sources/SOURCES.json",
-      "sha256": "7dc91abb5d4051df33fe9b4a91eab4e96b82be4b185a940945734e573ffaf6a0",
-      "bytes": 4767
+      "sha256": "5f4a045f7086938874edd12dc2220899eef7ce9e4c5044f4c8f4e1bdbc10cb34",
+      "bytes": 7184
     },
     {
       "path": "sources/controlled_inference_contract18.json",
@@ -84,8 +84,8 @@
     },
     {
       "path": "workspace.html",
-      "sha256": "cd89ac917ce753487ef6f28fae56b673e150b57f840ba777d481260fd73c4bc8",
-      "bytes": 1096
+      "sha256": "f50667c0a110c3d1e148ebad7c749ebb4939ef90a506112a67f9731e50670f55",
+      "bytes": 1123
     }
   ],
   "licenses": [
@@ -94,5 +94,5 @@
   "sources": [
     "sources/SOURCES.json"
   ],
-  "total_bytes": 48906263
+  "total_bytes": 53252844
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="漫游地面干涉仪与太极星座，在 GW150914 公开数据中对照两座探测器的信号，分析波形与残差。">
+<meta name="description" content="漫游太阳系、地面干涉仪与太极星座，在 GW150914 公开数据中对照两座探测器的信号，分析波形与残差。">
 <title>引力波探测虚拟实验室 · GWLab</title>
 <style>
 :root{color-scheme:dark;--sky:#06111f;--ink:#f1f7fe;--mist:#a6bed4;--ice:#92e5ff;--edge:#233c53}
@@ -29,7 +29,7 @@ h1{font-size:clamp(48px,4.6vw,68px);font-weight:620;letter-spacing:.016em;line-h
 .card .arrow{position:absolute;right:20px;top:24px;color:#86a4be}
 .card h2{font-weight:600;font-size:23px;letter-spacing:.035em;margin:0 0 8px}
 .card p{margin:0;color:var(--mist);font-size:15px;line-height:1.68;text-wrap:pretty}
-.space{--tint:#c5b4ff}.infer{--tint:#ffc589}.catalog{--tint:#88e0cb}
+.space{--tint:#c5b4ff}.infer{--tint:#ffc589}.solar{--tint:#88e0cb}
 footer{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:28px 0;color:#849fb9;font-size:13px}
 footer a:hover{text-decoration:underline;color:var(--ink)}
 @media(max-width:1100px){.card{padding:22px 18px}.cards{gap:12px}.card p{font-size:14px}.art{width:85%}.card h2{font-size:20px}}
@@ -51,7 +51,6 @@ footer a:hover{text-decoration:underline;color:var(--ink)}
 <main>
  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
   <symbol id="go" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
-  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
  </defs></svg>
  <header>
   <div class="mark"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" opacity=".5"/><path d="M1 23H9L12 16 16 30 21 7 26 36 30 15 33 23H43"/></svg>GWLab</div>
@@ -65,7 +64,7 @@ footer a:hover{text-decoration:underline;color:var(--ink)}
    <a class="feature" href="./workspace.html#gw150914">查看 GW150914 双站实测<svg class="arrow" aria-hidden="true"><use href="#go"/></svg></a>
   </div>
  </section>
- <nav class="cards" aria-label="探测与数据分析">
+ <nav class="cards" aria-label="探测、数据分析与三维场景">
   <a class="card ground" href="./workspace.html#ground">
    <svg class="insignia" viewBox="0 0 92 64" aria-hidden="true">
     <path opacity=".25" d="M1 34 45 13 89 34 45 56ZM13 28 57 50M25 22 69 44M33 50 77 28M21 44 65 22"/>
@@ -91,16 +90,18 @@ footer a:hover{text-decoration:underline;color:var(--ink)}
    </svg>
    <svg class="arrow" aria-hidden="true"><use href="#go"/></svg><h2>事件分析</h2><p>搜索波形模板，推断双星质量和自旋，定位波源天区。</p>
   </a>
-  <a class="card catalog" href="https://gwosc.org/eventapi/html/" target="_blank" rel="noopener">
+  <a class="card solar" href="./workspace.html#solar">
    <svg class="insignia" viewBox="0 0 92 64" aria-hidden="true">
-    <ellipse cx="46" cy="32" rx="43" ry="23"/><g opacity=".45"><ellipse cx="46" cy="32" rx="29" ry="23"/><ellipse cx="46" cy="32" rx="13" ry="23"/><path d="M3 32H89M10 19H82M10 45H82"/></g>
-    <g fill="currentColor" stroke="none"><circle cx="50" cy="18" r="2.3"/><circle cx="22" cy="38" r="2.4"/><circle cx="70" cy="40" r="2.5"/><circle cx="38" cy="26" r="2.7"/><circle cx="47" cy="44" r="1.6"/><circle cx="29" cy="22" r="1.3"/><circle cx="74" cy="27" r="1.7"/><circle cx="40" cy="40" r="1.3"/></g>
-    <path d="m60 22 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Z" fill="currentColor"/>
+    <g transform="rotate(-22 46 32)">
+     <g opacity=".65"><ellipse cx="46" cy="32" rx="44" ry="21"/><ellipse cx="46" cy="32" rx="31" ry="15"/><ellipse cx="46" cy="32" rx="19" ry="9"/></g>
+     <g fill="#102c3a"><circle cx="18" cy="16" r="3"/><circle cx="87" cy="39.6" r="4.3"/><ellipse cx="87" cy="39.6" rx="7" ry="1.5" fill="none"/></g>
+     <g fill="currentColor" stroke="none"><circle cx="46" cy="32" r="6.5"/><circle cx="61" cy="26.5" r="2.1"/><circle cx="26" cy="43.5" r="3"/></g>
+    </g>
    </svg>
-   <svg class="arrow" aria-hidden="true"><use href="#out"/></svg><h2>公开数据目录</h2><p>前往 GWOSC，查阅引力波事件参数并下载开放应变数据。</p>
+   <svg class="arrow" aria-hidden="true"><use href="#go"/></svg><h2>太阳系三维场景</h2><p>从行星轨道飞向地球，跟随太极星座绕太阳运行。</p>
   </a>
  </nav>
- <footer><span>三维场景为示意，实测应变来自 GWOSC</span><a href="./sources/SOURCES.json">数据与模型来源</a></footer>
+ <footer><span>行星尺寸为示意，实测应变来自 <a href="https://gwosc.org/eventapi/html/" target="_blank" rel="noopener" aria-label="查阅 GWOSC 开放数据">GWOSC</a></span><a href="./sources/SOURCES.json">数据与模型来源</a></footer>
 </main>
 </body>
 </html>

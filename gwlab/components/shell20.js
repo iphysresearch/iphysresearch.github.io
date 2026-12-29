@@ -1,6 +1,7 @@
 (function (root) {
   'use strict';
-  const frame = document.getElementById('gw20-legacy');
+  const template = document.getElementById('gw20-frame');
+  const frame = template.content.firstElementChild;
   const loader = document.getElementById('loading');
   const cfg = root.GWLabV20Config;
   root.GWLabInference20.setConfig({mode:'static',endpoint:''});
@@ -28,7 +29,10 @@
     frame.dataset.ready='true';
     loader.hidden=true;
   });
+  // Set the initial scene before attaching the frame. During history traversal
+  // an empty live iframe can start restoring its own URL and fetch twice.
   frame.src=target+route();
+  template.replaceWith(frame);
   if(location.protocol!=='file:')fetch('./RELEASE.json',{cache:'no-store'})
     .then(r=>r.ok?r.json():null).then(value=>{root.GWLabV20Release=value}).catch(()=>{});
 })(globalThis);
