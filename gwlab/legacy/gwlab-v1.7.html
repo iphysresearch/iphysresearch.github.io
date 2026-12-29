@@ -665,7 +665,7 @@ function startTaiji(S, DATA) {
  <div class="r-header">
    <div class="gw-brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="20" cy="20" r="17" stroke-opacity=".4"/><path d="M2 21h7l3-6 4 12 5-20 4 25 4-16 3 5h6"/></svg>引力波探测虚拟实验室<small>1.1</small></div>
    <nav class="r-tabs" aria-label="核心工作区"><button id="gw-r-teach">课堂实验</button><button id="gw-r-infer">科学推断</button><button id="gw-r-chain">测量链</button><button id="gw-r-joint">地空联测</button></nav>
-   <details class="r-more"><summary>更多视图</summary><div class="r-more-menu"><button id="gw-r-lab">发现实验</button><button data-tour="ground">地面漫游</button><button data-tour="space">太极漫游</button><button id="gw-r-file">保存场景</button><button id="gw-r-exit">快照实验台</button></div></details>
+   <nav class="r-direct-nav" aria-label="快捷实验入口"><button id="gw-r-lab">发现实验</button><button data-tour="ground">地面漫游</button><button data-tour="space">太极漫游</button><button id="gw-r-file">保存场景</button><button id="gw-r-exit">快照实验台</button></nav>
  </div>
  <div id="gw-j" hidden>
  <div class="j-grid">
@@ -1536,20 +1536,15 @@ body:not(.gw-local) #info-card{top:74px!important;max-height:calc(100vh - 155px)
  #gw-r-labels{background:linear-gradient(90deg,#020b1752,transparent 19%),linear-gradient(0deg,#020b1799,transparent 20%)}
 }
 #gw #gw-r button:focus-visible,#gw-r input:focus-visible,#gw-r select:focus-visible{outline:2px solid #93e9ff;outline-offset:2px}
-/* v1.1 root navigation: four high-frequency workspaces, secondary views in one menu. */
-.r-more{position:absolute;right:26px;top:14px;z-index:20;pointer-events:auto}
-.r-more>summary{list-style:none;cursor:pointer;border:1px solid #8ab9d144;border-radius:6px;background:#0c2032b0;color:#c5d8e8;padding:7px 10px;font-size:13px}
-.r-more>summary::-webkit-details-marker{display:none}
-.r-more>summary::after{content:'⌄';padding-left:7px;color:var(--sky)}
-.r-more[open]>summary::after{content:'⌃'}
-.r-more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:148px;padding:6px;background:#071625f2;border:1px solid #8ab9d144;box-shadow:0 14px 34px #0006}
-#gw .r-more-menu button{display:block;width:100%;text-align:left;border:0;border-radius:4px;color:#c5d8e8;padding:8px 9px;font-size:13px}
-#gw .r-more-menu button:hover{background:#204359;color:#e8fbff}
+/* v1.2 root navigation keeps core workspaces and frequent actions visible. */
+.r-direct-nav{position:absolute;right:26px;top:13px;z-index:20;display:flex;align-items:center;gap:5px;pointer-events:auto}
+#gw .r-direct-nav button{border:1px solid #8ab9d144;border-radius:6px;background:#0c2032b0;color:#c5d8e8;padding:7px 9px;font-size:12px;white-space:nowrap}
+#gw .r-direct-nav button:hover,#gw .r-direct-nav button.on{background:#204359;color:#e8fbff;border-color:#83e5ff88}
 #gw .r-tabs{left:50%;right:auto;transform:translateX(-50%);gap:11px}
 #gw .r-tabs button{padding-inline:14px}
-@media(max-width:1100px){.r-more{right:13px}.r-header{padding-inline:13px}#gw .r-tabs{gap:3px}#gw .r-tabs button{padding-inline:8px}}
-@media(max-width:840px){.r-more{top:8px;right:13px}.r-more>summary{font-size:12px;padding:5px 8px}.r-tabs{left:8px;right:130px;transform:none;justify-content:space-between;gap:2px}.r-more-menu{top:calc(100% + 6px)}#gw .r-tabs button{font-size:12px;padding-inline:7px}}
-@media(max-width:580px){.r-more{right:7px}.r-tabs{right:105px}.r-tabs button{font-size:11px!important;padding-inline:4px!important}.r-more>summary{font-size:11px;padding:4px 6px}}
+@media(max-width:1100px){.r-direct-nav{right:13px;gap:3px}.r-header{padding-inline:13px}#gw .r-tabs{gap:3px}#gw .r-tabs button{padding-inline:8px}#gw .r-direct-nav button{padding-inline:7px;font-size:11px}}
+@media(max-width:840px){.r-direct-nav{top:8px;right:13px;gap:3px}.r-header{height:89px;align-items:flex-start}.r-tabs{left:8px;right:8px;top:43px;transform:none;justify-content:center;gap:2px}#gw .r-tabs button{font-size:12px;padding-inline:7px}#gw .r-direct-nav button{font-size:11px;padding:5px 6px}}
+@media(max-width:580px){.r-direct-nav{right:7px;gap:2px}.r-header .gw-brand{max-width:42%;overflow:hidden;text-overflow:ellipsis}.r-tabs{left:5px;right:5px;gap:1px}.r-tabs button{font-size:11px!important;padding-inline:4px!important}.r-direct-nav button{font-size:10px!important;padding:4px 4px!important}}
 
 #gw-r{--jcyan:#83e5ff;--jgold:#ffc575;--jblue:#8da8c0;--jline:#253b51;--jbase:#060f1c}
 #gw-r.joint6>:not(.r-header):not(#gw-j){display:none!important}
