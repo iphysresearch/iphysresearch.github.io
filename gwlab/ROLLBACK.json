@@ -2,7 +2,7 @@
   "schema": "gwlab.rollback.v1",
   "current": {
     "version": "v2.0",
-    "manifest_sha256": "abe3f247f1fb18527cf627f8b3a4cc39e293492d61efa6c0a21165311cdb825e"
+    "manifest_sha256": "fd3fd2c1404a45144570f09b4efac9ab9c6c0a791b61c22db36bcdf730d02fe8"
   },
   "previous": {
     "version": "v1.7",
